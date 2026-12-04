@@ -68,7 +68,7 @@
     if ((w.cat === "numbers" || w.pos === "num") && NUMBERS[k]) {
       return { kind: "number", id: "n:" + NUMBERS[k], html: `<span class="fc-digit" style="font-size:${Math.round(size * 0.7)}px">${esc(NUMBERS[k])}</span>` };
     }
-    if (ICONS[k] && w.cat !== "colors" && w.cat !== "numbers") {
+    if (ICONS[k] && (!w.pos || w.pos === "noun") && w.cat !== "colors" && w.cat !== "numbers") {
       return { kind: "icon", id: "i:" + ICONS[k], html: `<span class="fc-pic" style="width:${size}px;height:${size}px">${PK.icon(ICONS[k])}</span>` };
     }
     return null;

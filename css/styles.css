@@ -474,3 +474,4 @@ canvas.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 300;
   .app { display: block; }
 }
 .card.link.stack, .card.link.row { display: flex; }
+.uni-logo-wide { height: 40px; width: auto; max-width: 100%; object-fit: contain; object-position: left; }

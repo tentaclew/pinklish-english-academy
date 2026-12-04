@@ -696,10 +696,11 @@
   PK.refreshTopbar = () => { const p = PK.P(); const x = PK.$("[data-xp] span"); if (x) x.textContent = PK.fmtNum(p.xp); const s = PK.$("[data-streak] span"); if (s) s.textContent = p.streak || 0; };
   PK.UNI = { kk: "І. Жансүгіров атындағы Жетісу университеті", short: "Талдықорған қаласы І.Жансүгіров университеті", ru: "Жетысуский университет имени И. Жансугурова", city: "Талдықорған" };
   PK.FOUNDER = { name: "Кенжеғұл Ақбота Мұратқызы", group: "ШТҚ-222" };
-  PK.uniLogo = (cls) => `<img class="uni-logo ${cls || ""}" src="assets/university-logo.png" alt="${PK.attr(PK.UNI.short)}" onerror="this.outerHTML='<span class=&quot;uni-fallback ${cls || ""}&quot; title=&quot;assets/university-logo.png&quot;>ЖУ</span>'"/>`;
+  PK.uniLogo = (cls) => `<img class="uni-logo ${cls || ""}" src="assets/university-mark.png" alt="${PK.attr(PK.UNI.short)}" onerror="this.outerHTML='<span class=&quot;uni-fallback&quot;>ZU</span>'"/>`;
+  PK.uniLogoWide = (cls) => `<img class="uni-logo-wide ${cls || ""}" src="assets/university-logo.png" alt="${PK.attr(PK.UNI.short)}" onerror="this.remove()"/>`;
   PK.footerHTML = (teacher) => `
     <footer class="footer"><div class="footer-inner">
-      <div class="uni">${PK.uniLogo()}<div><p style="color:var(--ink);font-weight:600">${PK.esc(PK.UNI.short)}</p><p>${PK.esc(PK.t("foot.project"))}</p></div></div>
+      <div class="stack" style="gap:10px">${PK.uniLogoWide()}<div><p style="color:var(--ink);font-weight:600">${PK.esc(PK.UNI.short)}</p><p>${PK.esc(PK.t("foot.project"))}</p></div></div>
       <div><h4>${PK.esc(PK.t("foot.founder"))}</h4><p style="color:var(--ink);font-weight:600">${PK.esc(PK.FOUNDER.name)}</p><p>${PK.esc(PK.t("foot.group"))}: ${PK.esc(PK.FOUNDER.group)}</p></div>
       <div><h4>${PK.esc(PK.t("foot.teacher"))}</h4><p style="color:var(--ink);font-weight:600">${PK.esc((teacher && teacher.name) || "—")}</p><p>Pinklish · English Academy · ${new Date().getFullYear()}</p></div>
     </div></footer>`;

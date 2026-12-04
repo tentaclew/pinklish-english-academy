@@ -503,7 +503,7 @@
           };
           stage.querySelector("[data-check]").onclick = () => resolve(false);
           stage.querySelector("[data-skip]").onclick = () => resolve(true);
-          onKey = (e) => { if (!isTyping(e) && e.key === "Enter") { e.preventDefault(); resolve(false); } };
+          onKey = (e) => { if (!isTyping(e) && e.key === "Enter" && !(e.target && e.target.tagName === "BUTTON")) { e.preventDefault(); resolve(false); } };
           next();
         },
 
