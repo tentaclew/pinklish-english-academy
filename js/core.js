@@ -241,7 +241,7 @@
   PK.findWord = (key) => {
     if (!key) return null;
     const k = String(key).toLowerCase();
-    return (PK._wordIndex && PK._wordIndex[k]) || PK.P().custom.find((c) => c.id === key) || null;
+    return (PK._wordIndex && PK._wordIndex[k]) || PK.P().custom.find((c) => c.id === key || String(c.en || "").toLowerCase() === k) || null;
   };
   PK.savedWordBtn = (key) => { const on = PK.isSaved(key); return `<button class="btn btn-sm ${on ? "btn-soft" : ""}" data-save-word="${PK.attr(key)}" title="${PK.attr(PK.t("dict.save"))}">${PK.icon(on ? "bookmark-check" : "bookmark-plus")}<span>${PK.esc(on ? PK.t("dict.saved") : PK.t("dict.save"))}</span></button>`; };
 

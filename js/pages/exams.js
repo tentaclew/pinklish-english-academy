@@ -424,7 +424,7 @@
         submitted = true;
         if (timer) { clearInterval(timer); timer = null; }
         PK.stopSpeak();
-        try { PK._recognizer && PK._recognizer.abort && PK._recognizer.abort(); } catch (e) {}
+        if (PK.stopListen) PK.stopListen(); else { try { PK._recognizer && PK._recognizer.abort(); } catch (e) {} }
         const form = el.querySelector("[data-exam]");
         if (!form) return;
 
@@ -553,7 +553,7 @@
         alive = false;
         if (timer) { clearInterval(timer); timer = null; }
         PK.stopSpeak();
-        try { PK._recognizer && PK._recognizer.abort && PK._recognizer.abort(); } catch (e) {}
+        if (PK.stopListen) PK.stopListen(); else { try { PK._recognizer && PK._recognizer.abort(); } catch (e) {} }
       };
     },
   });
@@ -568,7 +568,18 @@
   function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
   function fit(ctx, text, weight, size, family, maxW) { let s = size; do { ctx.font = `${weight} ${s}px ${family}`; if (ctx.measureText(text).width <= maxW) break; s -= 2; } while (s > 12); return s; }
 
-  async function drawCertificate(canvas, d) {
+  let uniImg = null; // cached wide university logo (null = not tried, false = unavailable)
+  function loadUniLogo() {
+    if (uniImg !== null) return Promise.resolve(uniImg);
+    return new Promise((res) => {
+      const img = new Image(); let done = false;
+      const fin = (ok) => { if (done) return; done = true; uniImg = ok && img.naturalWidth ? img : false; res(uniImg); };
+      img.onload = () => fin(true); img.onerror = () => fin(false);
+      setTimeout(() => fin(false), 5000);
+      img.src = "assets/university-logo.png";
+    });
+  }
+  async function drawCertificate(canvas, d, withUni) {
     const W = 1754, H = 1240; canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext("2d");
     try {
@@ -585,6 +596,8 @@
     ctx.lineWidth = 2; ctx.strokeStyle = "#F9A8D4"; rrect(ctx, 66, 66, W - 132, H - 132, 18); ctx.stroke();
     // ribbon bookmark
     ctx.fillStyle = "#BE185D"; ctx.beginPath(); ctx.moveTo(W - 230, 44); ctx.lineTo(W - 170, 44); ctx.lineTo(W - 170, 230); ctx.lineTo(W - 200, 205); ctx.lineTo(W - 230, 230); ctx.closePath(); ctx.fill();
+    // university lockup (top left) — skipped if it fails to load or would taint the canvas
+    if (withUni !== false) { const img = await loadUniLogo(); if (img) { const sc = Math.min(60 / img.naturalHeight, 300 / img.naturalWidth); try { ctx.drawImage(img, 108, 100, img.naturalWidth * sc, img.naturalHeight * sc); } catch (e) {} } }
     // logo + brand
     ctx.save(); ctx.translate(W / 2 - 205, 112); ctx.scale(0.42, 0.42); ctx.fillStyle = "#BE185D"; ctx.fill(new Path2D(LOGO_PATH), "evenodd"); ctx.restore();
     ctx.fillStyle = "#2B1D24"; ctx.font = `600 46px ${P}`; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillText("Pinklish Academy", W / 2 - 92, 178);
@@ -669,14 +682,19 @@
         if (!alive) return;
         const frame = el.querySelector("[data-frame]"); frame.innerHTML = ""; frame.appendChild(canvas);
         const btn = el.querySelector("[data-dl]"); btn.disabled = false;
-        btn.onclick = () => {
+        btn.onclick = async () => {
           const fname = `Pinklish-certificate-${lid}-${String(user.login || "student").replace(/[^a-z0-9_-]/gi, "")}`;
           let url;
-          try { url = canvas.toDataURL("image/png"); } catch (e) { PK.toast(PK.t("ui.error"), "triangle-alert"); return; }
+          try { url = canvas.toDataURL("image/png"); }
+          catch (e) {
+            // file:// pages: the PNG logo taints the canvas — redraw without it and try again
+            try { await drawCertificate(canvas, data, false); url = canvas.toDataURL("image/png"); } catch (e2) { PK.toast(PK.t("ui.error"), "triangle-alert"); return; }
+          }
           if (window.jspdf && window.jspdf.jsPDF) {
             const { jsPDF } = window.jspdf;
             const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
-            pdf.addImage(url, "PNG", 0, 0, 297, 210);
+            let jpg = url; try { jpg = canvas.toDataURL("image/jpeg", 0.92); } catch (e) { /* keep PNG */ }
+            pdf.addImage(jpg, jpg === url ? "PNG" : "JPEG", 0, 0, 297, 210);
             pdf.save(fname + ".pdf");
           } else {
             const a = document.createElement("a"); a.href = url; a.download = fname + ".png"; document.body.appendChild(a); a.click(); a.remove();

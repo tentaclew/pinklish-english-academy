@@ -1,0 +1,130 @@
+/* Pinklish — pronunciation trainer data. PK.pron */
+(function () {
+  "use strict";
+  var G = typeof window !== "undefined" ? window : globalThis;
+  var PK = (G.PK = G.PK || {});
+  var s = function (ipa, nru, nkk, words, tru, tkk) { return { ipa: ipa, name: { ru: nru, kk: nkk }, words: words, tip: { ru: tru, kk: tkk } }; };
+  var st = function (word, mark, ru, kk) { return { word: word, mark: mark, tip: { ru: ru, kk: kk } }; };
+  var it = function (en, ru, kk) { return { en: en, pattern: { ru: ru, kk: kk } }; };
+
+  PK.pron = {
+    sounds: [
+      s("θ", "Глухой межзубный (th)", "Ұяң емес тісаралық (th)", ["think", "three", "bath", "month", "thank", "mouth"], "Кончик языка между зубами, выдыхайте воздух без голоса. Не заменяйте на «с» или «ф»: think, а не «синк».", "Тілдің ұшын тістердің арасына қойып, дауыссыз ауа шығарыңыз. «с» немесе «ф» дыбысымен алмастырмаңыз."),
+      s("ð", "Звонкий межзубный (th)", "Ұяң тісаралық (th)", ["this", "mother", "they", "weather", "breathe", "those"], "То же положение, что для θ, но с голосом. Не заменяйте на «з» или «д»: this, а не «зис».", "θ-дағыдай қалып, бірақ дауыспен. «з» немесе «д» дыбысымен алмастырмаңыз."),
+      s("w", "Губно-губной w", "Ерін-ерін w", ["water", "window", "wear", "quick", "away", "when"], "Округлите губы, как для «у», и быстро раскройте их. Зубы не касаются губы — это не «в».", "Ерінді «у» айтқандай дөңгелетіп, тез ашыңыз. Тіс ерінге тимейді — бұл «в» емес."),
+      s("v", "Губно-зубной v", "Ерін-тіс v", ["very", "voice", "village", "seven", "love", "have"], "Верхние зубы касаются нижней губы. Не путайте с w: vest и west — разные слова.", "Жоғарғы тістер төменгі ерінге тиеді. w-мен шатастырмаңыз: vest пен west — әртүрлі сөздер."),
+      s("æ", "Открытый «э» (cat)", "Ашық «э» (cat)", ["cat", "bag", "black", "apple", "happy", "man"], "Широко откройте рот, как для «а», но произносите «э». Bad и bed звучат по-разному.", "Аузыңызды «а» айтқандай кең ашып, «э» айтыңыз. Bad пен bed әртүрлі естіледі."),
+      s("e", "Краткий «э» (bed)", "Қысқа «э» (bed)", ["bed", "pen", "ten", "red", "friend", "said"], "Рот приоткрыт меньше, чем для æ. Звук короткий и чистый.", "Ауыз æ-ге қарағанда аз ашылады. Дыбыс қысқа әрі таза."),
+      s("ɪ", "Краткий «и» (ship)", "Қысқа «и» (ship)", ["ship", "sit", "big", "fish", "live", "city"], "Короткий, расслабленный, ближе к «ы/и». Ship и sheep — разные слова.", "Қысқа, босаңсыған, «ы/і» дыбысына жақын. Ship пен sheep — әртүрлі сөздер."),
+      s("iː", "Долгий «и» (sheep)", "Созылыңқы «и» (sheep)", ["sheep", "see", "tea", "green", "people", "leave"], "Долгий напряжённый «и», губы слегка растянуты в улыбке.", "Созылыңқы, кернеулі «и», ерін сәл күлімсірегендей."),
+      s("ʊ", "Краткий «у» (book)", "Қысқа «у» (book)", ["book", "good", "look", "put", "foot", "could"], "Короткий, ненапряжённый «у», губы слегка округлены.", "Қысқа, кернеусіз «у», ерін сәл дөңгеленген."),
+      s("uː", "Долгий «у» (food)", "Созылыңқы «у» (food)", ["food", "moon", "blue", "school", "true", "shoe"], "Долгий «у», губы сильно округлены. Full и fool различаются долготой.", "Созылыңқы «у», ерін қатты дөңгеленген. Full мен fool созылыңқылығымен ерекшеленеді."),
+      s("ʌ", "Краткий «а» (cup)", "Қысқа «а» (cup)", ["cup", "bus", "love", "money", "sun", "mother"], "Короткий «а», рот открыт умеренно. Не «о»: love — «лав», а не «лов».", "Қысқа «а», ауыз орташа ашылады. «о» емес: love — «лав»."),
+      s("ɑː", "Долгий «а» (car)", "Созылыңқы «а» (car)", ["car", "father", "start", "heart", "class", "park"], "Долгий глубокий «а», язык оттянут назад. В британском варианте r после гласного не произносится.", "Созылыңқы терең «а», тіл артқа тартылады. Британ нұсқасында дауыстыдан кейінгі r айтылмайды."),
+      s("ɒ", "Краткий «о» (hot)", "Қысқа «о» (hot)", ["hot", "dog", "stop", "clock", "wash", "what"], "Короткий открытый «о» (британский). Губы слегка округлены.", "Қысқа ашық «о» (британ). Ерін сәл дөңгеленген."),
+      s("ɔː", "Долгий «о» (door)", "Созылыңқы «о» (door)", ["door", "four", "law", "talk", "walk", "daughter"], "Долгий «о», губы округлены сильнее, чем для ɒ.", "Созылыңқы «о», ерін ɒ-ге қарағанда көбірек дөңгеленеді."),
+      s("ɜː", "Долгий «ё» без «й» (bird)", "Созылыңқы «ө» тәрізді (bird)", ["bird", "work", "girl", "learn", "first", "word"], "Нечто среднее между «ё» и «э», губы нейтральны, без «й» в начале. Work и walk — разные слова.", "«ө» мен «э» арасындағы дыбыс, ерін бейтарап. Work пен walk — әртүрлі сөздер."),
+      s("ə", "Шва — нейтральный звук", "Шва — бейтарап дыбыс", ["about", "teacher", "banana", "today", "problem", "sofa"], "Самый частый звук английского: краткий, безударный, расслабленный. Не произносите безударные гласные чётко.", "Ағылшын тіліндегі ең жиі дыбыс: қысқа, екпінсіз, босаңсыған. Екпінсіз дауыстыларды анық айтпаңыз."),
+      s("ŋ", "Носовой ng", "Мұрын дыбысы ng (ң)", ["sing", "long", "thing", "morning", "young", "English"], "Задняя часть языка прижата к нёбу, звук идёт через нос. В казахском есть похожий «ң». Не добавляйте «г» в конце: sing, а не «синг».", "Тілдің арты таңдайға тиіп, дыбыс мұрын арқылы шығады — қазақтың «ң» дыбысына ұқсас. Соңына «г» қоспаңыз."),
+      s("r", "Английский r", "Ағылшынша r", ["red", "right", "very", "sorry", "rain", "price"], "Язык не вибрирует и не касается нёба, кончик слегка загнут назад. Это не раскатистое русское «р».", "Тіл дірілдемейді және таңдайға тимейді, ұшы сәл артқа иіледі. Бұл орыс тіліндегі дірілді «р» емес."),
+      s("h", "Выдох h", "Демді h", ["house", "hello", "happy", "hair", "behind", "who"], "Лёгкий выдох без трения, как дыхание на стекло. Не «х»: hello, а не «хелло».", "Әйнекке дем шығарғандай жеңіл дем, үйкеліссіз. «х» емес."),
+      s("eɪ", "Дифтонг eɪ (day)", "Дифтонг eɪ (day)", ["day", "name", "rain", "great", "eight", "play"], "Плавное скольжение от «э» к «и». Первый элемент сильнее.", "«э»-ден «и»-ге бірқалыпты ауысу. Бірінші бөлігі күштірек."),
+      s("aɪ", "Дифтонг aɪ (my)", "Дифтонг aɪ (my)", ["my", "time", "like", "night", "buy", "eye"], "Скольжение от «а» к «и»: «ай», второй элемент слабый.", "«а»-дан «и»-ге ауысу: «ай», екінші бөлігі әлсіз."),
+      s("əʊ", "Дифтонг əʊ (go)", "Дифтонг əʊ (go)", ["go", "home", "phone", "know", "slow", "coat"], "Начинайте с нейтрального ə и переходите к «у». Не чистое «о»: home — «хэум».", "Бейтарап ə-ден басталып, «у»-ға ауысады. Таза «о» емес."),
+      s("aʊ", "Дифтонг aʊ (now)", "Дифтонг aʊ (now)", ["now", "house", "town", "brown", "mouth", "flower"], "Скольжение от «а» к «у»: «ау».", "«а»-дан «у»-ға ауысу: «ау»."),
+      s("ɪə", "Дифтонг ɪə (near)", "Дифтонг ɪə (near)", ["near", "here", "ear", "idea", "clear", "year"], "От краткого ɪ к нейтральному ə. В британском варианте r не произносится.", "Қысқа ɪ-ден бейтарап ə-ге ауысу. Британ нұсқасында r айтылмайды.")
+    ],
+    words: ["three", "thought", "clothes", "world", "girl", "squirrel", "vegetable", "comfortable", "Wednesday", "February", "colleague", "island", "receipt", "recipe", "queue", "women", "choir", "honest", "knowledge", "development", "photograph", "photography", "determine", "foreign", "sword", "debt", "hotel", "event", "advertisement", "schedule", "temperature", "specific", "particularly", "rural", "thorough", "through", "tough", "though", "law", "low"],
+    sentences: [
+      "Hello, my name is Aida.",
+      "This is my pink bag.",
+      "I live in a small flat.",
+      "Thank you very much.",
+      "What time is it?",
+      "My brother is three years old.",
+      "We have English on Wednesday.",
+      "She doesn't like hot weather.",
+      "Where is the nearest bus stop?",
+      "I usually walk to university.",
+      "Could you say that again, please?",
+      "I bought these clothes last month.",
+      "The girl in the red dress is my cousin.",
+      "We were watching a film when it started to rain.",
+      "I have never been to the theatre in London.",
+      "This vegetable soup is really healthy.",
+      "If I have time, I will visit my grandmother.",
+      "The weather is warmer than yesterday.",
+      "I've been learning English for three years.",
+      "Would you like a cup of tea or coffee?",
+      "Our colleague from the north arrives on Thursday.",
+      "Although it was late, she kept working.",
+      "The photographer took a thoughtful photograph.",
+      "I'd rather walk than wait for the bus.",
+      "Her knowledge of foreign languages is impressive.",
+      "The temperature dropped dramatically overnight.",
+      "Particularly in rural areas, the development has been slow.",
+      "Had I known about it, I would have told you.",
+      "The thorough analysis threw new light on the problem.",
+      "Notwithstanding the difficulties, the negotiations were remarkably productive."
+    ],
+    dialogs: [
+      [{ s: "A", en: "Hi! How are you?" }, { s: "B", en: "I'm fine, thanks. And you?" }, { s: "A", en: "Very well, thank you." }, { s: "B", en: "See you later!" }],
+      [{ s: "A", en: "What would you like to drink?" }, { s: "B", en: "A cup of green tea, please." }, { s: "A", en: "With sugar?" }, { s: "B", en: "No, thanks. Just tea." }],
+      [{ s: "A", en: "Excuse me, where's the library?" }, { s: "B", en: "Go straight and turn right at the corner." }, { s: "A", en: "Is it far?" }, { s: "B", en: "No, it's about five minutes on foot." }],
+      [{ s: "A", en: "What did you do at the weekend?" }, { s: "B", en: "I went to the mountains with my friends." }, { s: "A", en: "That sounds wonderful. Was the weather good?" }, { s: "B", en: "It was sunny but very windy." }],
+      [{ s: "A", en: "Have you finished the translation yet?" }, { s: "B", en: "Almost. I'm checking the terminology." }, { s: "A", en: "Great. The client needs it by Thursday." }, { s: "B", en: "Don't worry, it'll be ready tomorrow." }],
+      [{ s: "A", en: "I'm afraid we can't accept these terms." }, { s: "B", en: "I understand. Which part concerns you most?" }, { s: "A", en: "The payment schedule, particularly the first instalment." }, { s: "B", en: "Then let's see whether we can find a compromise." }]
+    ],
+    twisters: [
+      "She sells seashells by the seashore.",
+      "Peter Piper picked a peck of pickled peppers.",
+      "How much wood would a woodchuck chuck if a woodchuck could chuck wood?",
+      "Red lorry, yellow lorry.",
+      "Unique New York.",
+      "Betty Botter bought some butter, but she said the butter's bitter.",
+      "A proper copper coffee pot.",
+      "Fuzzy Wuzzy was a bear. Fuzzy Wuzzy had no hair.",
+      "I scream, you scream, we all scream for ice cream.",
+      "Six slippery snails slid slowly seaward.",
+      "Toy boat, toy boat, toy boat.",
+      "Fred fed Ted bread, and Ted fed Fred bread.",
+      "Which witch is which?",
+      "Three free throws.",
+      "The thirty-three thieves thought that they thrilled the throne throughout Thursday."
+    ],
+    stress: [
+      st("photograph", "PHO-to-graph", "Ударение на первый слог.", "Екпін бірінші буында."),
+      st("photography", "pho-TO-gra-phy", "Суффикс -graphy переносит ударение на слог перед ним.", "-graphy жұрнағы екпінді алдыңғы буынға ауыстырады."),
+      st("photographer", "pho-TO-gra-pher", "Как в photography.", "Photography сияқты."),
+      st("photographic", "pho-to-GRA-phic", "Суффикс -ic: ударение на слог перед ним.", "-ic жұрнағы: екпін алдыңғы буында."),
+      st("economy", "e-CO-no-my", "Ударение на второй слог.", "Екпін екінші буында."),
+      st("economic", "e-co-NO-mic", "Суффикс -ic сдвигает ударение.", "-ic жұрнағы екпінді жылжытады."),
+      st("comfortable", "COM-for-ta-ble", "Ударение на первый слог, середина почти «проглатывается»: «камфтэбл».", "Екпін бірінші буында, ортасы дерлік айтылмайды."),
+      st("vegetable", "VEG-e-ta-ble", "Ударение на первый слог: «веджтэбл».", "Екпін бірінші буында."),
+      st("hotel", "ho-TEL", "Ударение на второй слог; начальный h произносится лёгким выдохом.", "Екпін екінші буында; басындағы h жеңіл дем арқылы айтылады."),
+      st("record (noun)", "REC-ord", "Существительное — ударение на первый слог.", "Зат есім — екпін бірінші буында."),
+      st("record (verb)", "re-CORD", "Глагол — ударение на второй слог.", "Етістік — екпін екінші буында."),
+      st("present (noun)", "PRES-ent", "Существительное «подарок» — ударение на первый слог.", "Зат есім («сыйлық») — екпін бірінші буында."),
+      st("present (verb)", "pre-SENT", "Глагол «представлять» — ударение на второй слог.", "Етістік — екпін екінші буында."),
+      st("information", "in-for-MA-tion", "Суффикс -tion: ударение на слог перед ним.", "-tion жұрнағы: екпін алдыңғы буында."),
+      st("university", "u-ni-VER-si-ty", "Суффикс -ity: ударение на слог перед ним.", "-ity жұрнағы: екпін алдыңғы буында."),
+      st("interesting", "IN-te-res-ting", "Ударение на первый слог, а не на «-рес-».", "Екпін бірінші буында."),
+      st("develop", "de-VEL-op", "Ударение на второй слог.", "Екпін екінші буында."),
+      st("advertisement", "ad-VER-tise-ment", "Британский вариант — ударение на второй слог.", "Британ нұсқасы — екпін екінші буында."),
+      st("translation", "trans-LA-tion", "Суффикс -tion: ударение на «-la-».", "-tion жұрнағы: екпін «-la-» буынында."),
+      st("interpreter", "in-TER-pre-ter", "Ударение на второй слог.", "Екпін екінші буында.")
+    ],
+    intonation: [
+      it("Where do you live?", "Специальный вопрос (wh-) — нисходящий тон в конце.", "Арнайы сұрақ (wh-) — соңында төмендейтін үн."),
+      it("Do you live in Almaty?", "Общий вопрос (да/нет) — восходящий тон в конце.", "Жалпы сұрақ (иә/жоқ) — соңында көтерілетін үн."),
+      it("I live in Almaty.", "Утверждение — нисходящий тон.", "Хабарлы сөйлем — төмендейтін үн."),
+      it("Would you like tea or coffee?", "Альтернативный вопрос: подъём на первом варианте, падение на последнем.", "Балама сұрақ: бірінші нұсқада көтеріліп, соңғысында төмендейді."),
+      it("I bought apples, bananas and oranges.", "Перечисление: подъём на каждом элементе, падение на последнем.", "Тізбелеу: әр бөлікте көтеріліп, соңғысында төмендейді."),
+      it("You're a translator, aren't you?", "Разделительный вопрос с падением — говорящий уверен и ждёт согласия.", "Төмендейтін үнді бөлінген сұрақ — сөйлеуші сенімді, келісім күтеді."),
+      it("You're a translator, aren't you?", "Тот же вопрос с подъёмом — говорящий не уверен, это настоящий вопрос.", "Сол сұрақ көтерілген үнмен — сөйлеуші сенімсіз, шын сұрақ."),
+      it("What a beautiful dress!", "Восклицание — высокое начало и резкое падение.", "Леп сөйлем — жоғары басталып, күрт төмендейді."),
+      it("If it rains, we'll stay at home.", "Придаточное — подъём в конце первой части, падение в конце предложения.", "Бағыныңқы бөлік соңында көтеріліп, сөйлем соңында төмендейді."),
+      it("Sorry?", "Переспрос — сильный подъём тона: «Простите, что вы сказали?»", "Қайта сұрау — үн қатты көтеріледі: «Кешіріңіз, не дедіңіз?»")
+    ]
+  };
+})();

@@ -164,7 +164,7 @@
         <div class="card pad-lg">
           <div class="row" style="gap:24px;align-items:center">
             <div class="row nowrap" style="gap:16px">${PK.ring(overall, 112)}<div><div class="small soft-text">${t("prg.overall")}</div><div class="tiny muted mt8 num">${PK.fmtNum(p.xp)} XP</div></div></div>
-            <div class="grow grid gauto-sm" style="gap:16px">
+            <div class="grow grid gauto-sm" style="gap:16px;min-width:min(100%,280px)">
               ${stat(PK.t("prg.words"), PK.fmtNum(learned))}${stat(PK.t("prg.lessons"), PK.fmtNum(lessonsDone))}${stat(PK.t("prg.tasks"), PK.fmtNum(p.tasks))}
               ${stat(PK.t("prg.accuracy"), acc + "%")}${stat(PK.t("prg.time"), PK.esc(fmtTime(minutes)))}
             </div>

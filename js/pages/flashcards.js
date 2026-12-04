@@ -118,7 +118,7 @@
       const cats = Array.from(new Set(words.map((w) => w.cat).filter(Boolean))).sort((a, b) => PK.t("cat." + a).localeCompare(PK.t("cat." + b)));
       const p0 = params && params[0];
       const cfg = { deck: p0 === "due" ? "due" : p0 === "my" ? "my" : "my", lvl: (me && me.level) || "A1", cat: cats[0] || "", mode: "en-ru", size: 20 };
-      if (!p0 && !PK.P().myWords.length && PK.srs.due().length) cfg.deck = "due";
+      if (!p0 && !PK.P().myWords.length) cfg.deck = PK.srs.due().length ? "due" : "lvl";
       if (!PK.LEVEL_IDS.includes(cfg.lvl)) cfg.lvl = "A1";
 
       let onKey = null;

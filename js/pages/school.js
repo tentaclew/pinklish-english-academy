@@ -336,7 +336,8 @@
         const crit = [["accuracy", 0.3], ["grammar", 0.15], ["style", 0.1], ["terms", 0.15], ["natural", 0.1], ["complete", 0.1], ["context", 0.1]];
         let sw = 0, ss = 0;
         crit.forEach(([k, w]) => { if (r[k] != null) { sw += w; ss += w * r[k]; } });
-        const overall = sw ? Math.round(ss / sw) : 0;
+        let overall = sw ? Math.round(ss / sw) : 0;
+        if (r.accuracy != null) overall = Math.min(overall, r.accuracy + 25); // form cannot compensate for lost meaning
         // logging and rewards
         const ok = overall >= 70;
         PK.answer("translation", ok, { cat: "translation", q: String(task.source).slice(0, 220), given: user.slice(0, 400), correct: r.best ? r.best.ref : "", explain: task.notes ? PK.T(task.notes) : "" });

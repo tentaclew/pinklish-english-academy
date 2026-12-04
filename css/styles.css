@@ -47,7 +47,8 @@
   --mid: 240ms;
 
   --font-ui: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Poppins", "Manrope", system-ui, sans-serif;
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-brand: "Poppins", "Manrope", system-ui, sans-serif;
   --sidebar: 264px;
   color-scheme: light;
 }
@@ -67,7 +68,7 @@ img, svg { display: block; max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; margin: 0; line-height: 1.25; letter-spacing: -0.01em; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; margin: 0; line-height: 1.25; letter-spacing: -0.01em; }
 h1 { font-size: 28px; }
 h2 { font-size: 20px; }
 h3 { font-size: 16px; }
@@ -96,7 +97,7 @@ p { margin: 0 0 12px; }
 .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 16px; color: var(--ink); }
 .brand:hover { text-decoration: none; }
 .brand img { width: 32px; height: 32px; }
-.brand b { font-family: var(--font-display); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
+.brand b { font-family: var(--font-brand); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
 .brand small { display: block; color: var(--ink-3); font-size: 11px; line-height: 1.2; }
 .nav-label { color: var(--ink-3); font-size: 12px; font-weight: 500; padding: 16px 10px 4px; }
 .nav-item {
@@ -439,8 +440,8 @@ canvas.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 300;
 }
 @media (max-width: 900px) {
   .app { grid-template-columns: 1fr; }
-  .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 280px; z-index: 60; transform: translateX(-100%); transition: transform var(--mid) var(--ease); box-shadow: var(--shadow-lg); }
-  body.nav-open .sidebar { transform: none; }
+  .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 280px; z-index: 60; transform: translateX(-100%); visibility: hidden; transition: transform var(--mid) var(--ease), visibility 0s linear var(--mid); box-shadow: var(--shadow-lg); }
+  body.nav-open .sidebar { transform: none; visibility: visible; transition: transform var(--mid) var(--ease); }
   body.nav-open::after { content: ""; position: fixed; inset: 0; background: rgba(43, 29, 36, 0.3); z-index: 50; }
   .topbar { padding: 0 16px; gap: 8px; }
   .topbar .menu-btn { display: inline-flex; }

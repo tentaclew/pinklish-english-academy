@@ -42,7 +42,8 @@
     for (let i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor((s / 233280) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a.slice(0, n);
   }
-  const lessonTitle = (l) => (PK.lessonTitle ? PK.lessonTitle(l) : PK.L(l.topic.title) + " · " + l.kind);
+  const kindName = (l) => (PK.lessonTitle ? PK.lessonTitle(l.kind) : l.kind);
+  const lessonTitle = (l) => PK.L(l.topic.title) + " · " + kindName(l);
   const KIND_ICON = { theory: "book-open", words: "book-a", practice: "dumbbell", listening: "headphones", speaking: "messages-square" };
 
   function injectCss() {
@@ -159,7 +160,7 @@
           ${dueWords.length ? `<div class="list">${dueWords.map((w) => `<div class="list-row"><div class="grow"><b>${PK.esc(w.en)}</b><div class="tiny muted">${PK.esc(PK.T({ ru: w.ru, kk: w.kk }))}</div></div>${PK.sayBtn(w.en)}</div>`).join("")}</div><a class="btn btn-soft btn-block mt12" href="#/flashcards/due">${PK.esc(PK.t("dash.reviewGo", { n: due.length }))}</a>` : `<p class="small soft-text">${PK.esc(PK.t("dash.reviewEmpty"))}</p>`}
         </div>
         <div class="card"><div class="card-head"><h2>${PK.esc(PK.t("dash.recommended"))}</h2></div>
-          <div class="list">${recommended.map((l) => `<a class="list-row" href="#/lesson/${encodeURIComponent(l.id)}" style="color:inherit;text-decoration:none"><span class="ic-box">${PK.icon(KIND_ICON[l.kind] || "book-open")}</span><div class="grow"><div style="font-weight:600">${PK.esc(PK.L(l.topic.title))}</div><div class="tiny muted">${PK.esc(lessonTitle(l))}</div></div>${PK.icon("chevron-right", "muted")}</a>`).join("") || `<p class="small soft-text">${PK.esc(PK.t("dash.allDone"))}</p>`}</div>
+          <div class="list">${recommended.map((l) => `<a class="list-row" href="#/lesson/${encodeURIComponent(l.id)}" style="color:inherit;text-decoration:none"><span class="ic-box">${PK.icon(KIND_ICON[l.kind] || "book-open")}</span><div class="grow"><div style="font-weight:600">${PK.esc(PK.L(l.topic.title))}</div><div class="tiny muted">${PK.esc(kindName(l))}</div></div>${PK.icon("chevron-right", "muted")}</a>`).join("") || `<p class="small soft-text">${PK.esc(PK.t("dash.allDone"))}</p>`}</div>
         </div>
       </div>
 

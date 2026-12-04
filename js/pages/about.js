@@ -25,7 +25,7 @@
       "abt.uni": "Университет", "abt.uniText": "Учебный проект студентки университета.",
       "abt.founder": "Основатель платформы", "abt.group": "Группа", "abt.teacher": "Преподаватель",
       "abt.credits": "Иконки — Lucide, шрифты — Poppins и Manrope, PDF — jsPDF, видео — {a}. Перевод — MyMemory, проверка текста — LanguageTool.",
-      "abt.logoNote": "Логотип университета загружается из assets/university-logo.png, если файл добавлен.",
+      "abt.logoNote": "Логотип: Жетысуский университет имени И. Жансугурова.",
     },
     kk: {
       "abt.title1": "Платформа", "abt.title2": "туралы", "abt.sub": "Pinklish — English Academy: A0-ден C2-ге дейінгі ағылшын тілін үйрену платформасы.",
@@ -48,7 +48,7 @@
       "abt.uni": "Университет", "abt.uniText": "Университет студентінің оқу жобасы.",
       "abt.founder": "Платформа негізін қалаушы", "abt.group": "Топ", "abt.teacher": "Оқытушы",
       "abt.credits": "Белгішелер — Lucide, қаріптер — Poppins және Manrope, PDF — jsPDF, бейне — {a}. Аударма — MyMemory, мәтінді тексеру — LanguageTool.",
-      "abt.logoNote": "Университет логотипі assets/university-logo.png файлы қосылған болса, сол жерден жүктеледі.",
+      "abt.logoNote": "Логотип: І. Жансүгіров атындағы Жетісу университеті.",
     },
     en: {
       "abt.title1": "About the", "abt.title2": "platform", "abt.sub": "Pinklish — English Academy: a platform for learning English from A0 to C2.",
@@ -71,7 +71,7 @@
       "abt.uni": "University", "abt.uniText": "A university student project.",
       "abt.founder": "Founder", "abt.group": "Group", "abt.teacher": "Teacher",
       "abt.credits": "Icons by Lucide, fonts Poppins and Manrope, PDF by jsPDF, videos by {a}. Translation by MyMemory, text checking by LanguageTool.",
-      "abt.logoNote": "The university logo loads from assets/university-logo.png when the file is added.",
+      "abt.logoNote": "Logo: Zhetysu University named after I. Zhansugurov.",
     },
   });
 
@@ -118,7 +118,7 @@
 
         <div class="card pad-lg mt16">
           <div class="grid g3">
-            <div class="row nowrap" style="gap:14px;align-items:flex-start">${PK.uniLogo()}<div><div class="tiny muted">${t("abt.uni")}</div><b>${PK.esc(PK.UNI.short)}</b><p class="small soft-text" style="margin:4px 0 0">${t("abt.uniText")}</p></div></div>
+            <div class="stack" style="gap:10px">${PK.uniLogoWide ? PK.uniLogoWide() : PK.uniLogo()}<div><div class="tiny muted">${t("abt.uni")}</div><b>${PK.esc(PK.UNI.short)}</b><p class="small soft-text" style="margin:4px 0 0">${t("abt.uniText")}</p></div></div>
             <div><div class="tiny muted">${t("abt.founder")}</div><b>${PK.esc(PK.FOUNDER.name)}</b><p class="small soft-text" style="margin:4px 0 0">${t("abt.group")}: ${PK.esc(PK.FOUNDER.group)}</p></div>
             <div><div class="tiny muted">${t("abt.teacher")}</div><b>${PK.esc((teacher && teacher.name) || "—")}</b></div>
           </div>
