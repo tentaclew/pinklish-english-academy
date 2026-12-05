@@ -640,6 +640,7 @@
       try { const r = page.render(el, params); if (typeof r === "function") cleanup = r; }
       catch (err) { console.error(err); el.innerHTML = `<div class="callout warn">${PK.icon("triangle-alert")}<div>${PK.esc(PK.t("err.page"))}<div class="tiny mono mt8">${PK.esc(err.message)}</div></div></div>`; }
       PK.icons(el);
+      if (PK.fx) PK.fx.mount(el);
       window.scrollTo(0, 0);
     },
   };
@@ -692,6 +693,7 @@
     if (!bodyClickWired) { bodyClickWired = true; document.addEventListener("click", (e) => { if (document.body.classList.contains("nav-open") && !e.target.closest(".sidebar") && !e.target.closest("[data-menu]")) document.body.classList.remove("nav-open"); }); }
     PK.refreshTopbar();
     PK.icons(root);
+    if (PK.fx) PK.fx.mount(root);
   };
   PK.refreshTopbar = () => { const p = PK.P(); const x = PK.$("[data-xp] span"); if (x) x.textContent = PK.fmtNum(p.xp); const s = PK.$("[data-streak] span"); if (s) s.textContent = p.streak || 0; };
   PK.UNI = { kk: "І. Жансүгіров атындағы Жетісу университеті", short: "Талдықорған қаласы І.Жансүгіров университеті", ru: "Жетысуский университет имени И. Жансугурова", city: "Талдықорған" };
