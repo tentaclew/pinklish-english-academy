@@ -22,7 +22,9 @@
     };
     if (fx.reduced() || !G.IntersectionObserver) { el.textContent = fmt(target); return; }
     el.textContent = fmt(0);
-    var run = function () {
+    var box = el.getBoundingClientRect();
+    if (box.top < (G.innerHeight || 0) && box.bottom > 0) { runNow(); return; }
+    function runNow() {
       var t0 = 0, dur = 1300;
       var step = function (t) {
         if (!t0) t0 = t;
@@ -31,9 +33,9 @@
         if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(target);
       };
       requestAnimationFrame(step);
-    };
+    }
     var io = new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i++) if (entries[i].isIntersecting) { io.disconnect(); run(); return; }
+      for (var i = 0; i < entries.length; i++) if (entries[i].isIntersecting) { io.disconnect(); runNow(); return; }
     }, { rootMargin: "0px 0px -8% 0px" });
     io.observe(el);
   }

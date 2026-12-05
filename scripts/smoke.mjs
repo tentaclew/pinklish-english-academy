@@ -82,8 +82,12 @@ const shot = async (name) => {
   if (!SHOTS) return;
   await mkdir(OUT, { recursive: true });
   /* дожидаемся появления и счётчиков, иначе снимок ловит середину анимации */
-  await evaluate("document.querySelectorAll('[data-reveal]').forEach(function(e){e.classList.add('in')}); 1");
-  await new Promise((r) => setTimeout(r, 1500));
+  await evaluate("window.scrollTo(0, document.body.scrollHeight); 1");
+  await new Promise((r) => setTimeout(r, 400));
+  await evaluate("window.scrollTo(0, document.body.scrollHeight / 2); 1");
+  await new Promise((r) => setTimeout(r, 400));
+  await evaluate("window.scrollTo(0, 0); document.querySelectorAll('[data-reveal]').forEach(function(e){e.classList.add('in')}); 1");
+  await new Promise((r) => setTimeout(r, 1600));
   const r = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });
   await writeFile(join(OUT, `${WIDTH}-${name}.png`), Buffer.from(r.result.data, "base64"));
 };
