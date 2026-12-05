@@ -158,7 +158,7 @@
     const s = document.createElement("style"); s.id = "pk-css-writing";
     s.textContent = `.wr-m{border-radius:3px;padding:0 1px;cursor:help}.wr-spelling{background:var(--bad-bg);border-bottom:2px solid var(--bad)}.wr-grammar{background:var(--warn-bg);border-bottom:2px solid var(--warn)}.wr-punctuation{background:var(--lavender);border-bottom:2px solid #7C3AED}.wr-style{background:#E8F1FB;border-bottom:2px solid #2563EB}
 .wr-scene{border-radius:var(--r-lg);padding:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;place-items:center;min-height:180px}
-.wr-scene .ic{width:40px;height:40px;color:var(--pink-800);stroke-width:1.4}`;
+.wr-scene .ic{width:40px;height:40px;color:#9D174D;stroke-width:1.4}`;
     document.head.appendChild(s);
   }
 

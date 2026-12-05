@@ -146,7 +146,7 @@
     s.textContent = `.pr-target{font-family:var(--font-display);font-size:24px;font-weight:600;line-height:1.4;margin-top:4px;word-break:break-word}
 .pr-prompt{font-family:var(--font-display);font-size:20px;font-weight:600;line-height:1.4;margin-top:4px}
 .pr-target .pr-ok{color:var(--ok)}.pr-target .pr-miss{color:var(--bad);text-decoration:underline wavy;text-underline-offset:5px;text-decoration-thickness:1px}
-.btn.pr-rec{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.pr-rec{background:var(--bad);border-color:var(--bad);color:#2B0A0A}
 .pr-list .opt.on{border-color:var(--pink-700);background:var(--pink-50)}
 .pr-stress{color:var(--pink-700);font-weight:800}
 .pr-sound{font-family:var(--font-display);font-size:26px;font-weight:600;color:var(--pink-700);min-width:56px}

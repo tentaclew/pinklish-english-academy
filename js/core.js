@@ -402,7 +402,7 @@
       const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
       if (si === 0 && !opts.noArea) g += `<path d="${d} L${x(n - 1)} ${y(0)} L${x(0)} ${y(0)} Z" fill="${s.color || "var(--pink-500)"}" opacity="0.1"/>`;
       g += `<path d="${d}" fill="none" stroke="${s.color || "var(--pink-700)"}" stroke-width="${si === 0 ? 2.25 : 1.5}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="4 4"' : ""}/>`;
-      if (si === 0) pts.forEach((p, i) => { if (i === n - 1) g += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${s.color || "var(--pink-700)"}" stroke="#fff" stroke-width="2"/>`; });
+      if (si === 0) pts.forEach((p, i) => { if (i === n - 1) g += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${s.color || "var(--pink-700)"}" stroke="var(--surface)" stroke-width="2"/>`; });
     });
     return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
   };
