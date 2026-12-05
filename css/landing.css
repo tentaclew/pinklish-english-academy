@@ -1,0 +1,64 @@
+/* Pinklish — публичный лендинг. */
+
+.lp { min-height: 100vh; }
+.lp-wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+
+/* ---------- навбар ---------- */
+.lp-nav {
+  position: sticky; top: 0; z-index: 40;
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--mid) var(--ease), border-color var(--mid) var(--ease);
+}
+.lp-nav.scrolled {
+  background: var(--glass);
+  backdrop-filter: saturate(1.5) blur(12px);
+  -webkit-backdrop-filter: saturate(1.5) blur(12px);
+  border-bottom-color: var(--line);
+}
+.lp-nav-in { width: min(1200px, 100% - 48px); margin-inline: auto; height: 68px; display: flex; align-items: center; gap: 24px; }
+.lp-nav .brand { padding: 0; }
+.lp-nav .spacer { flex: 1; }
+.lp-links { display: flex; gap: 22px; }
+.lp-links a { color: var(--ink-2); font-size: 14px; font-weight: 500; }
+.lp-links a:hover { color: var(--ink); text-decoration: none; }
+
+/* ---------- общая раскладка секций ---------- */
+.lp main > section { position: relative; padding: 92px 0; }
+.lp main > section + section { border-top: 1px solid var(--line); }
+.lp-head { max-width: 760px; margin-bottom: 40px; }
+.lp-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+.lp-eyebrow .ic { width: 15px; height: 15px; }
+.lp-head h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -0.025em; line-height: 1.12; }
+.lp-head p { color: var(--ink-2); font-size: 17px; margin: 14px 0 0; }
+
+/* ---------- hero ---------- */
+.lp-hero { overflow: hidden; padding: 112px 0 96px !important; }
+.lp-hero-in { position: relative; z-index: 1; max-width: 900px; }
+.lp-badge { height: 30px; padding: 0 14px; border-radius: 999px; font-size: 13px; border: 1px solid var(--line-2); }
+.lp-hero h1 { font-size: clamp(36px, 6.2vw, 66px); line-height: 1.04; letter-spacing: -0.035em; margin: 22px 0 0; }
+.lp-lead { color: var(--ink-2); font-size: clamp(16px, 1.5vw, 19px); max-width: 64ch; margin: 22px 0 0; }
+.lp-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+.lp-note { margin: 22px 0 0; }
+
+/* ---------- финальный призыв ---------- */
+.lp-final-card { display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+.lp-final-card h2 { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.02em; }
+
+/* ---------- подвал ---------- */
+.lp-foot { border-top: 1px solid var(--line); background: var(--surface); }
+.lp-foot-top { width: min(1200px, 100% - 48px); margin-inline: auto; padding: 32px 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.lp-foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.lp-foot-links a { color: var(--ink-2); font-size: 14px; }
+.lp-foot .footer { border-top: 0; }
+
+@media (max-width: 900px) {
+  .lp-wrap, .lp-nav-in, .lp-foot-top { width: min(1200px, 100% - 32px); }
+  .lp main > section { padding: 64px 0; }
+  .lp-hero { padding: 84px 0 68px !important; }
+  .lp-links { display: none; }
+}
+@media (max-width: 640px) {
+  .lp-nav-in { gap: 10px; height: 60px; }
+  .lp-nav .brand small { display: none; }
+  .lp-cta .btn { width: 100%; }
+}

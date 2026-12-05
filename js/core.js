@@ -644,7 +644,7 @@
       window.scrollTo(0, 0);
     },
   };
-  window.addEventListener("hashchange", () => PK.router.render());
+  window.addEventListener("hashchange", () => { if (!PK.me()) PK.renderPublic(); else PK.router.render(); });
 
   /* navigation groups (order = sidebar order) */
   PK.NAV = [
@@ -707,11 +707,68 @@
       <div><h4>${PK.esc(PK.t("foot.teacher"))}</h4><p style="color:var(--ink);font-weight:600">${PK.esc((teacher && teacher.name) || "—")}</p><p>Pinklish · English Academy · ${new Date().getFullYear()}</p></div>
     </div></footer>`;
 
+  /* ================= публичные экраны (без сессии) ================= */
+  PK.PUBLIC_LINKS = [
+    { href: "#how", key: "land.nav.how" },
+    { href: "#sections", key: "land.nav.sections" },
+    { href: "#plans", key: "land.nav.plans" },
+    { href: "#faq", key: "land.nav.faq" },
+  ];
+
+  PK.langSwitchHTML = () => `<div class="lang-switch" role="group" aria-label="language">${["ru", "kk", "en"]
+    .map((l) => `<button type="button" data-lang-set="${l}" class="${PK.lang === l ? "on" : ""}">${l === "ru" ? "RU" : l === "kk" ? "KZ" : "EN"}</button>`)
+    .join("")}</div>`;
+
+  PK.publicNavHTML = (links) => `
+    <header class="lp-nav" data-lp-nav>
+      <div class="lp-nav-in">
+        <a class="brand" href="#/"><img src="assets/logo-mark.svg" alt=""/><div><b>Pinklish</b><small>English Academy</small></div></a>
+        <nav class="lp-links" aria-label="menu">${(links === false ? [] : PK.PUBLIC_LINKS).map((l) => `<a href="${l.href}">${PK.esc(PK.t(l.key))}</a>`).join("")}</nav>
+        <span class="spacer"></span>
+        ${PK.langSwitchHTML()}
+        <a class="btn btn-primary btn-sm" href="#/login">${PK.esc(PK.t("auth.signin"))}</a>
+      </div>
+    </header>`;
+
+  PK.publicFootHTML = () => `
+    <div class="lp-foot">
+      <div class="lp-foot-top">
+        <a class="brand" href="#/"><img src="assets/logo-mark.svg" alt=""/><div><b>Pinklish</b><small>English Academy</small></div></a>
+        <nav class="lp-foot-links" aria-label="menu">${PK.PUBLIC_LINKS.map((l) => `<a href="${l.href}">${PK.esc(PK.t(l.key))}</a>`).join("")}<a href="#/login">${PK.esc(PK.t("auth.signin"))}</a></nav>
+      </div>
+      ${PK.footerHTML(PK.teacher())}
+    </div>`;
+
+  /* Переключатель языка и подсветка навбара — общие для лендинга и входа. */
+  PK.wirePublic = (root, rerender) => {
+    PK.$$("[data-lang-set]", root).forEach((b) => (b.onclick = () => {
+      PK.lang = b.dataset.langSet;
+      PK.store.set("lang", PK.lang);
+      document.documentElement.lang = PK.lang;
+      rerender();
+    }));
+    const nav = PK.$("[data-lp-nav]", root);
+    if (nav) {
+      const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
+      onScroll();
+      window.removeEventListener("scroll", PK._lpScroll);
+      PK._lpScroll = onScroll;
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+  };
+
+  PK.renderPublic = () => {
+    const hash = location.hash.replace(/^#\/?/, "");
+    if (hash === "login") { if (PK.renderAuth) PK.renderAuth(); return; }
+    if (PK.renderLanding) PK.renderLanding();
+    else if (PK.renderAuth) PK.renderAuth();
+  };
+
   /* ================= boot ================= */
   PK.boot = () => {
     PK.users(); PK.resetCache();
     document.documentElement.lang = PK.lang;
-    if (!PK.me()) { if (PK.renderAuth) PK.renderAuth(); return; }
+    if (!PK.me()) { PK.renderPublic(); return; }
     PK.renderShell(); PK.router.render();
   };
 })();
