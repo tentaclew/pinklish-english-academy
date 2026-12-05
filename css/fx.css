@@ -134,3 +134,13 @@
 @media print {
   .fx-grid, .fx-dots, .fx-beam::after, .fx-line { display: none !important; }
 }
+
+/* bento на узких экранах */
+@media (max-width: 1100px) {
+  .bento > .t3, .bento > .t4, .bento > .t5 { grid-column: span 6; }
+  .bento > .t6, .bento > .t7, .bento > .t8 { grid-column: span 12; }
+}
+@media (max-width: 680px) {
+  .bento > .t3, .bento > .t4, .bento > .t5, .bento > .t6, .bento > .t7, .bento > .t8 { grid-column: span 12; }
+  .bento > .r2 { grid-row: auto; }
+}

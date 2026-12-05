@@ -2,9 +2,9 @@
 (function () {
   "use strict";
   PK.addStrings({
-    ru: { "auth.badge": "Учебная платформа · CEFR A0–C2", "auth.f1": "Слова с переводом на русский и казахский", "auth.f2": "Интервальное повторение 1 · 3 · 7 · 14 · 30 дней", "auth.f3": "Отдельные кабинеты студента и преподавателя", "auth.cardLevel": "Уровень", "auth.cardWords": "Слов", "auth.cardStreak": "Дней подряд", "auth.forgot": "Забыли пароль — обратитесь к преподавателю группы", "auth.teacherHint": "Кабинет учителя: группа, уровни, аккаунты" },
-    kk: { "auth.badge": "Оқу платформасы · CEFR A0–C2", "auth.f1": "Орысша және қазақша аудармасы бар сөздер", "auth.f2": "Аралық қайталау 1 · 3 · 7 · 14 · 30 күн", "auth.f3": "Студент пен оқытушының жеке кабинеттері", "auth.cardLevel": "Деңгей", "auth.cardWords": "Сөз", "auth.cardStreak": "Қатарынан күн", "auth.forgot": "Құпиясөзді ұмытсаңыз — топ оқытушысына жүгініңіз", "auth.teacherHint": "Мұғалім кабинеті: топ, деңгейлер, аккаунттар" },
-    en: { "auth.badge": "Learning platform · CEFR A0–C2", "auth.f1": "Words with Russian and Kazakh translations", "auth.f2": "Spaced repetition 1 · 3 · 7 · 14 · 30 days", "auth.f3": "Separate student and teacher accounts", "auth.cardLevel": "Level", "auth.cardWords": "Words", "auth.cardStreak": "Day streak", "auth.forgot": "Forgot your password? Ask your group teacher", "auth.teacherHint": "Teacher room: group, levels, accounts" },
+    ru: { "auth.badge": "Учебная платформа · CEFR A0–C2", "auth.f1": "Слова с переводом на русский и казахский", "auth.f2": "Интервальное повторение 1 · 3 · 7 · 14 · 30 дней", "auth.f3": "Отдельные кабинеты студента и преподавателя", "auth.cardLevel": "Уровень", "auth.cardWords": "Слов", "auth.cardStreak": "Дней подряд", "auth.forgot": "Забыли пароль — обратитесь к преподавателю группы", "auth.teacherHint": "Кабинет учителя: группа, уровни, аккаунты", "auth.toLanding": "На главную" },
+    kk: { "auth.badge": "Оқу платформасы · CEFR A0–C2", "auth.f1": "Орысша және қазақша аудармасы бар сөздер", "auth.f2": "Аралық қайталау 1 · 3 · 7 · 14 · 30 күн", "auth.f3": "Студент пен оқытушының жеке кабинеттері", "auth.cardLevel": "Деңгей", "auth.cardWords": "Сөз", "auth.cardStreak": "Қатарынан күн", "auth.forgot": "Құпиясөзді ұмытсаңыз — топ оқытушысына жүгініңіз", "auth.teacherHint": "Мұғалім кабинеті: топ, деңгейлер, аккаунттар", "auth.toLanding": "Басты бетке" },
+    en: { "auth.badge": "Learning platform · CEFR A0–C2", "auth.f1": "Words with Russian and Kazakh translations", "auth.f2": "Spaced repetition 1 · 3 · 7 · 14 · 30 days", "auth.f3": "Separate student and teacher accounts", "auth.cardLevel": "Level", "auth.cardWords": "Words", "auth.cardStreak": "Day streak", "auth.forgot": "Forgot your password? Ask your group teacher", "auth.teacherHint": "Teacher room: group, levels, accounts", "auth.toLanding": "Home" },
   });
 
   PK.renderAuth = () => {
@@ -16,9 +16,10 @@
     document.getElementById("root").innerHTML = `
     <div class="auth">
       <section class="auth-side">
+        <div class="fx-grid" aria-hidden="true"></div>
         <div class="row between">
           <div class="brand" style="padding:0"><img src="assets/logo-mark.svg" alt=""/><div><b>Pinklish</b><small>English Academy</small></div></div>
-          <div class="lang-switch">${langs}</div>
+          <div class="row nowrap" style="gap:10px"><a class="btn btn-ghost btn-sm" href="#/">${PK.icon("arrow-left")}${PK.esc(PK.t("auth.toLanding"))}</a><div class="lang-switch">${langs}</div></div>
         </div>
         <div>
           <span class="badge pink">${PK.esc(PK.t("auth.badge"))}</span>
@@ -50,7 +51,7 @@
           <div>
             <div class="nav-label" style="padding-left:0">${PK.esc(PK.t("auth.demo"))}</div>
             <div class="demo-accounts">
-              ${demo.map((u) => `<button type="button" class="demo-acc" data-demo="${PK.attr(u.login)}" data-pw="${PK.attr(u.password)}">${PK.avatar(u)}<div class="grow"><div style="font-weight:600">${PK.esc(u.name)}</div><div class="tiny muted">${u.role === "teacher" ? PK.esc(PK.t("auth.teacherHint")) : `${PK.esc(PK.t("auth.student"))} · ${PK.esc(u.group)} · <span class="mono">${PK.esc(u.login)}</span>`}</div></div><span class="lvl">${u.role === "teacher" ? PK.icon("users-round") : PK.esc(u.level)}</span></button>`).join("")}
+              ${demo.map((u) => `<button type="button" class="demo-acc fx-spot" data-demo="${PK.attr(u.login)}" data-pw="${PK.attr(u.password)}">${PK.avatar(u)}<div class="grow"><div style="font-weight:600">${PK.esc(u.name)}</div><div class="tiny muted">${u.role === "teacher" ? PK.esc(PK.t("auth.teacherHint")) : `${PK.esc(PK.t("auth.student"))} · ${PK.esc(u.group)} · <span class="mono">${PK.esc(u.login)}</span>`}</div></div><span class="lvl">${u.role === "teacher" ? PK.icon("users-round") : PK.esc(u.level)}</span></button>`).join("")}
             </div>
             <p class="tiny muted mt12">${PK.esc(PK.t("auth.note"))}</p>
           </div>
@@ -59,6 +60,7 @@
     </div>`;
     const root = document.getElementById("root");
     PK.icons(root);
+    if (PK.fx) PK.fx.mount(root);
     root.querySelectorAll("[data-lang-set]").forEach((b) => (b.onclick = () => { PK.lang = b.dataset.langSet; PK.store.set("lang", PK.lang); document.documentElement.lang = PK.lang; PK.renderAuth(); }));
     const pw = root.querySelector("#pw");
     root.querySelector("[data-eye]").onclick = () => { pw.type = pw.type === "password" ? "text" : "password"; };
