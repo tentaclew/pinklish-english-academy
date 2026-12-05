@@ -30,6 +30,46 @@
       "land.how.s3": "Уроки", "land.how.s3p": "Теория, слова, практика, чтение с аудированием и разговорная часть — пять уроков в теме.",
       "land.how.s4": "Повторение", "land.how.s4p": "Сохранённые слова возвращаются по графику 1 · 3 · 7 · 14 · 30 дней, пока не осядут в памяти.",
       "land.how.s5": "Экзамен", "land.how.s5p": "Экзамен уровня открывает следующий уровень и сертификат с вашим именем.",
+      "land.ex.eyebrow": "Задания", "land.ex.h": "Каждое задание объясняет себя",
+      "land.ex.p": "После ответа платформа показывает не только правильный вариант, но и причину — на русском или казахском, в зависимости от выбранного языка.",
+      "land.ex.demo": "Пример задания из экзамена A2",
+      "land.ex.answer": "Правильный ответ", "land.ex.why": "Почему так",
+      "land.voc.eyebrow": "Словарь", "land.voc.h": "Слово приходит целиком, а не одним переводом",
+      "land.voc.p": "Транскрипция, произношение русскими буквами, перевод на два языка, определение по-английски, живой пример и синонимы — в одной карточке.",
+      "land.voc.save": "В мой словарь", "land.voc.syn": "Синонимы", "land.voc.def": "Значение",
+      "land.labs.eyebrow": "Разборы", "land.labs.h": "Грамматика, аудирование и произношение — с разбором",
+      "land.labs.p": "Не только задания: объяснение правила, текст для слуха и постановка звуков с подсказками, как двигать языком и губами.",
+      "land.labs.grammar": "Грамматика", "land.labs.listening": "Аудирование", "land.labs.pron": "Произношение",
+      "land.labs.gsub": "{n} правил и времён", "land.labs.lsub": "{n} записей от A0 до C2", "land.labs.psub": "{n} звуков с разбором",
+      "land.rev.eyebrow": "Отзывы", "land.rev.h": "Как выглядят отзывы студентов",
+      "land.rev.p": "Демонстрационные примеры интерфейса: имена и цифры вымышлены. Настоящие отзывы появятся здесь, когда группа пройдёт курс.",
+      "land.rev.demo": "Демо-пример",
+      "land.rev.n1": "Айым К.", "land.rev.l1": "A2 → B1",
+      "land.rev.q1": "Раньше я учила слова списком и забывала их через неделю. Здесь карточки сами возвращаются на повторение, и к экзамену B1 они уже держались в голове.",
+      "land.rev.n2": "Данияр Т.", "land.rev.l2": "B1 → B2",
+      "land.rev.q2": "Казахские объяснения в грамматике решили всё: правило про Present Perfect я наконец понял с первого раза, а не заучил наизусть.",
+      "land.rev.n3": "Мадина С.", "land.rev.l3": "A0 → A2",
+      "land.rev.q3": "Начинала с нуля, и диагностика честно показала A0. Через два месяца по плану платформы сдала экзамен A2 на 91%.",
+      "land.faq.eyebrow": "Вопросы", "land.faq.h": "Частые вопросы",
+      "land.faq.q1": "Что такое Pinklish и для кого он?",
+      "land.faq.a1": "Это учебная платформа для изучения английского от A0 до C2, где все объяснения даны на русском и казахском. Проект сделан студенткой группы ШТҚ-222 Жетісу университета как курсовая работа по специальности «Переводческое дело».",
+      "land.faq.q2": "С какого уровня начинать?",
+      "land.faq.a2": "С диагностического теста: 28 вопросов от A0 до C2. По его результату платформа предложит уровень и соберёт первый план занятий. Если результат покажется заниженным, уровень можно пройти заново.",
+      "land.faq.q3": "Зачем переводы на казахский?",
+      "land.faq.a3": "Потому что студенту из Талдыкоргана проще понять правило на родном языке, чем через второй иностранный. Каждое слово, определение и объяснение грамматики дано и на русском, и на казахском.",
+      "land.faq.q4": "Как работает повторение слов?",
+      "land.faq.a4": "Сохранённое слово возвращается через 1, 3, 7, 14 и 30 дней. Ответили верно — интервал растёт, ошиблись — слово возвращается в начало цикла и попадает в раздел работы над ошибками.",
+      "land.faq.q5": "Нужен ли интернет?",
+      "land.faq.a5": "Уроки, словарь, карточки и экзамены работают без сети: прогресс хранится в вашем браузере. Интернет нужен для видеоуроков, онлайн-перевода и проверки письменных работ.",
+      "land.faq.q6": "Сколько это стоит?",
+      "land.faq.a6": "Платформа учебная, реальная оплата не производится. Тарифы Free, Plus и Premium показывают, как устроена подписка, и включаются в демо-режиме одним нажатием.",
+      "land.faq.q7": "Кто ведёт платформу?",
+      "land.faq.a7": "Основатель — Кенжеғұл Ақбота Мұратқызы, группа ШТҚ-222. Учебные материалы проверяет преподаватель группы, у него отдельный кабинет со списком студентов, уровнями и аккаунтами.",
+      "land.faq.q8": "Как получить аккаунт?",
+      "land.faq.a8": "Аккаунты выдаёт преподаватель группы. Чтобы просто посмотреть платформу, на экране входа есть демо-доступ: студенческий и преподавательский.",
+      "land.plans.eyebrow": "Подписка", "land.plans.h": "Три тарифа, все — демонстрационные",
+      "land.plans.p": "Оплата не производится и данные карты не запрашиваются: тарифы показывают, как подписка устроена в настоящем продукте.",
+      "land.plans.popular": "Чаще выбирают", "land.plans.cta": "Открыть в кабинете",
       "land.cta": "Начать бесплатно", "land.cta2": "Посмотреть разделы",
       "land.heroNote": "Учебный проект · Жетісу университеті, Талдықорған",
       "land.final.h": "Откройте кабинет и начните с диагностики",
@@ -62,6 +102,46 @@
       "land.how.s3": "Сабақтар", "land.how.s3p": "Теория, сөздер, жаттығу, тыңдалыммен оқу және сөйлеу бөлігі — тақырыпта бес сабақ.",
       "land.how.s4": "Қайталау", "land.how.s4p": "Сақталған сөздер 1 · 3 · 7 · 14 · 30 күн кестесімен есте қалғанша оралып отырады.",
       "land.how.s5": "Емтихан", "land.how.s5p": "Деңгей емтиханы келесі деңгейді және атыңыз жазылған сертификатты ашады.",
+      "land.ex.eyebrow": "Тапсырмалар", "land.ex.h": "Әр тапсырма өзін түсіндіреді",
+      "land.ex.p": "Жауаптан кейін платформа дұрыс нұсқаны ғана емес, себебін де көрсетеді — таңдалған тілге қарай орысша немесе қазақша.",
+      "land.ex.demo": "A2 емтиханынан алынған тапсырма үлгісі",
+      "land.ex.answer": "Дұрыс жауап", "land.ex.why": "Неліктен",
+      "land.voc.eyebrow": "Сөздік", "land.voc.h": "Сөз бір аудармамен емес, толық келеді",
+      "land.voc.p": "Транскрипция, орыс әріптерімен айтылуы, екі тілдегі аудармасы, ағылшынша анықтамасы, нақты мысал және синонимдер — бір карточкада.",
+      "land.voc.save": "Менің сөздігіме", "land.voc.syn": "Синонимдер", "land.voc.def": "Мағынасы",
+      "land.labs.eyebrow": "Талдаулар", "land.labs.h": "Грамматика, тыңдалым және айтылым — талдауымен",
+      "land.labs.p": "Тек тапсырма емес: ереженің түсіндірмесі, тыңдауға арналған мәтін және тіл мен ерінді қалай қою керегі туралы кеңестер.",
+      "land.labs.grammar": "Грамматика", "land.labs.listening": "Тыңдалым", "land.labs.pron": "Айтылым",
+      "land.labs.gsub": "{n} ереже мен шақ", "land.labs.lsub": "A0-ден C2-ге дейін {n} жазба", "land.labs.psub": "талдауы бар {n} дыбыс",
+      "land.rev.eyebrow": "Пікірлер", "land.rev.h": "Студенттердің пікірлері қалай көрінеді",
+      "land.rev.p": "Интерфейстің демонстрациялық үлгілері: есімдер мен сандар ойдан алынған. Нағыз пікірлер топ курсты аяқтағанда шығады.",
+      "land.rev.demo": "Демо-үлгі",
+      "land.rev.n1": "Айым К.", "land.rev.l1": "A2 → B1",
+      "land.rev.q1": "Бұрын сөздерді тізіммен жаттап, бір аптада ұмытып қалатынмын. Мұнда карточкалар қайталауға өздері оралады, сондықтан B1 емтиханына дейін есімде қалды.",
+      "land.rev.n2": "Данияр Т.", "land.rev.l2": "B1 → B2",
+      "land.rev.q2": "Грамматикадағы қазақша түсіндірме бәрін шешті: Present Perfect ережесін жаттамай, бірден түсіндім.",
+      "land.rev.n3": "Мадина С.", "land.rev.l3": "A0 → A2",
+      "land.rev.q3": "Нөлден бастадым, диагностика шынымен A0 деп көрсетті. Платформаның жоспарымен екі айда A2 емтиханын 91%-ға тапсырдым.",
+      "land.faq.eyebrow": "Сұрақтар", "land.faq.h": "Жиі қойылатын сұрақтар",
+      "land.faq.q1": "Pinklish деген не және ол кімге арналған?",
+      "land.faq.a1": "Бұл — A0-ден C2-ге дейінгі ағылшын тілін үйренуге арналған оқу платформасы, барлық түсіндірме орысша және қазақша берілген. Жобаны Жетісу университетінің ШТҚ-222 тобының студенті «Аударма ісі» мамандығы бойынша курстық жұмыс ретінде жасаған.",
+      "land.faq.q2": "Қай деңгейден бастау керек?",
+      "land.faq.a2": "Диагностикалық тесттен: A0-ден C2-ге дейінгі 28 сұрақ. Нәтижесі бойынша платформа деңгей ұсынып, алғашқы сабақ жоспарын құрады. Нәтиже төмен көрінсе, деңгейді қайта өтуге болады.",
+      "land.faq.q3": "Қазақша аударма не үшін керек?",
+      "land.faq.a3": "Талдықорғандық студентке ережені екінші шет тілі арқылы емес, ана тілінде түсіну оңай. Әр сөз, анықтама және грамматика түсіндірмесі орысша да, қазақша да берілген.",
+      "land.faq.q4": "Сөздерді қайталау қалай жұмыс істейді?",
+      "land.faq.a4": "Сақталған сөз 1, 3, 7, 14 және 30 күннен кейін оралады. Дұрыс жауап берсеңіз — аралық ұзарады, қателессеңіз — сөз циклдің басына қайтып, қателермен жұмыс бөліміне түседі.",
+      "land.faq.q5": "Интернет қажет пе?",
+      "land.faq.a5": "Сабақтар, сөздік, карточкалар мен емтихандар желісіз жұмыс істейді: прогресс браузеріңізде сақталады. Интернет бейнесабақтарға, онлайн аудармаға және жазба жұмыстарды тексеруге керек.",
+      "land.faq.q6": "Бағасы қанша?",
+      "land.faq.a6": "Платформа оқу мақсатында жасалған, нақты төлем жүргізілмейді. Free, Plus және Premium тарифтері жазылымның қалай құрылғанын көрсетеді және демо режимде бір басумен қосылады.",
+      "land.faq.q7": "Платформаны кім жүргізеді?",
+      "land.faq.a7": "Негізін қалаушы — Кенжеғұл Ақбота Мұратқызы, ШТҚ-222 тобы. Оқу материалдарын топ оқытушысы тексереді, оның студенттер тізімі, деңгейлер мен аккаунттар бар жеке кабинеті бар.",
+      "land.faq.q8": "Аккаунтты қалай алуға болады?",
+      "land.faq.a8": "Аккаунтты топ оқытушысы береді. Платформаны жай ғана қарау үшін кіру экранында демо-қолжетімділік бар: студенттік және оқытушылық.",
+      "land.plans.eyebrow": "Жазылым", "land.plans.h": "Үш тариф, барлығы — демонстрациялық",
+      "land.plans.p": "Төлем жүргізілмейді және карта деректері сұралмайды: тарифтер жазылымның нақты өнімде қалай құрылғанын көрсетеді.",
+      "land.plans.popular": "Жиі таңдалады", "land.plans.cta": "Кабинетте ашу",
       "land.cta": "Тегін бастау", "land.cta2": "Бөлімдерді қарау",
       "land.heroNote": "Оқу жобасы · Жетісу университеті, Талдықорған",
       "land.final.h": "Кабинетті ашып, диагностикадан бастаңыз",
@@ -94,6 +174,46 @@
       "land.how.s3": "Lessons", "land.how.s3p": "Theory, words, practice, reading with listening and a speaking part — five lessons per topic.",
       "land.how.s4": "Review", "land.how.s4p": "Saved words come back on a 1 \u00b7 3 \u00b7 7 \u00b7 14 \u00b7 30 day schedule until they stick.",
       "land.how.s5": "Exam", "land.how.s5p": "A level exam unlocks the next level and a certificate with your name on it.",
+      "land.ex.eyebrow": "Questions", "land.ex.h": "Every question explains itself",
+      "land.ex.p": "After you answer, the platform shows not only the right option but the reason behind it \u2014 in Russian or Kazakh, whichever language you picked.",
+      "land.ex.demo": "A question from the A2 exam",
+      "land.ex.answer": "Correct answer", "land.ex.why": "Why",
+      "land.voc.eyebrow": "Dictionary", "land.voc.h": "A word arrives whole, not as a single translation",
+      "land.voc.p": "Transcription, pronunciation spelled out in Cyrillic, two translations, an English definition, a real example and synonyms \u2014 on one card.",
+      "land.voc.save": "Save to my words", "land.voc.syn": "Synonyms", "land.voc.def": "Meaning",
+      "land.labs.eyebrow": "Walkthroughs", "land.labs.h": "Grammar, listening and pronunciation, explained",
+      "land.labs.p": "More than drills: the rule itself, a text to listen to, and sound work with hints on where to put your tongue and lips.",
+      "land.labs.grammar": "Grammar", "land.labs.listening": "Listening", "land.labs.pron": "Pronunciation",
+      "land.labs.gsub": "{n} rules and tenses", "land.labs.lsub": "{n} recordings from A0 to C2", "land.labs.psub": "{n} sounds with a walkthrough",
+      "land.rev.eyebrow": "Reviews", "land.rev.h": "What student reviews look like",
+      "land.rev.p": "Interface demonstrations: the names and numbers are invented. Real reviews will appear here once the group finishes the course.",
+      "land.rev.demo": "Demo example",
+      "land.rev.n1": "Aiym K.", "land.rev.l1": "A2 \u2192 B1",
+      "land.rev.q1": "I used to learn words from a list and forget them in a week. Here the cards come back for review on their own, so by the B1 exam they had stuck.",
+      "land.rev.n2": "Daniyar T.", "land.rev.l2": "B1 \u2192 B2",
+      "land.rev.q2": "The Kazakh explanations in the grammar section settled it: I finally understood Present Perfect instead of memorising it.",
+      "land.rev.n3": "Madina S.", "land.rev.l3": "A0 \u2192 A2",
+      "land.rev.q3": "I started from zero and the diagnostic honestly said A0. Two months on the platform's plan and I passed the A2 exam with 91%.",
+      "land.faq.eyebrow": "FAQ", "land.faq.h": "Frequently asked questions",
+      "land.faq.q1": "What is Pinklish, and who is it for?",
+      "land.faq.a1": "It is a learning platform for English from A0 to C2 where every explanation comes in Russian and Kazakh. It was built by a student of group ShTQ-222 at Zhetysu University as coursework in translation studies.",
+      "land.faq.q2": "Which level should I start from?",
+      "land.faq.a2": "From the diagnostic: 28 questions spanning A0 to C2. The result suggests a level and builds your first study plan. If it feels too low, you can take it again.",
+      "land.faq.q3": "Why the Kazakh translations?",
+      "land.faq.a3": "Because a student in Taldykorgan understands a rule faster in their own language than through a second foreign one. Every word, definition and grammar note is given in both Russian and Kazakh.",
+      "land.faq.q4": "How does word review work?",
+      "land.faq.a4": "A saved word returns after 1, 3, 7, 14 and 30 days. Answer correctly and the interval grows; miss it and the word restarts the cycle and lands in your mistake log.",
+      "land.faq.q5": "Do I need an internet connection?",
+      "land.faq.a5": "Lessons, the dictionary, flashcards and exams work offline \u2014 your progress is stored in your browser. The connection is needed for video lessons, online translation and writing checks.",
+      "land.faq.q6": "What does it cost?",
+      "land.faq.a6": "This is a student project and no real payment is taken. The Free, Plus and Premium plans show how a subscription would work and switch on in demo mode with one click.",
+      "land.faq.q7": "Who runs the platform?",
+      "land.faq.a7": "The founder is Kenzhegul Akbota Muratkyzy, group ShTQ-222. The group's teacher reviews the material and has a separate account with the student list, levels and logins.",
+      "land.faq.q8": "How do I get an account?",
+      "land.faq.a8": "Accounts are issued by the group teacher. To simply look around, the sign-in screen offers demo access as a student or as a teacher.",
+      "land.plans.eyebrow": "Subscription", "land.plans.h": "Three plans, all of them demonstrations",
+      "land.plans.p": "No payment is taken and no card details are requested: the plans show how a subscription is organised in a real product.",
+      "land.plans.popular": "Most chosen", "land.plans.cta": "Open in the account",
       "land.cta": "Start for free", "land.cta2": "See the sections",
       "land.heroNote": "A student project · Zhetysu University, Taldykorgan",
       "land.final.h": "Open your account and start with the diagnostic",
@@ -273,7 +393,169 @@
     </section>`;
   }
 
-  PK.landingSections = [hero, sectionsMap, demoDash, counters, steps, finalCta];
+
+  /* ---------- пример задания ---------- */
+  function exerciseDemo() {
+    const bank = (PK.examBank && PK.examBank.A2 && PK.examBank.A2.vocab) || [];
+    const q = bank[0] || (PK.diagnostic || [])[0];
+    if (!q || !q.options) return "";
+    const letters = ["A", "B", "C", "D", "E"];
+    return `
+    <section id="questions">
+      <div class="lp-wrap lp-two">
+        ${head("circle-help", "land.ex.eyebrow", "land.ex.h", "land.ex.p")}
+        <div class="card pad-lg lp-demo" data-reveal>
+          <div class="row between">
+            <span class="badge">${esc(t("land.ex.demo"))}</span>
+            <span class="lvl">A2</span>
+          </div>
+          <p class="ex-q" style="margin:16px 0 20px">${esc(q.q)}</p>
+          <div class="opts">${q.options.map((o, i) => `
+            <div class="opt ${o === q.answer ? "ok" : ""}"><span class="k">${letters[i]}</span><span>${esc(o)}</span>${o === q.answer ? PK.icon("check") : ""}</div>`).join("")}
+          </div>
+          <div class="feedback ok mt16">
+            <h4>${PK.icon("circle-check")}${esc(t("land.ex.why"))}</h4>
+            <p>${esc(PK.T(q.explain))}</p>
+          </div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  /* ---------- бегущие строки ---------- */
+  function marquee() {
+    const levels = (PK.LEVELS || []).map((l) => `<span class="lp-mq-item"><b>${esc(l.id)}</b>${esc(PK.L(l))}</span>`).join("");
+    const names = (PK.NAV || []).reduce((acc, g) => acc.concat(g.items), [])
+      .filter((id) => PK.PAGES[id] && !PK.PAGES[id].hidden && !PK.PAGES[id].teacherOnly)
+      .map((id) => `<span class="lp-mq-item">${PK.icon(PK.NAV_ICONS[id] || "circle")}${esc(t("nav." + id))}</span>`).join("");
+    return `
+    <section class="lp-mq-sec">
+      <div class="lp-mq-wrap">
+        <div class="fx-marquee pause-hover" style="--speed:34s"><div class="fx-track">${levels}</div></div>
+        <div class="fx-marquee pause-hover rev" style="--speed:58s"><div class="fx-track">${names}</div></div>
+      </div>
+    </section>`;
+  }
+
+  /* ---------- карточка слова ---------- */
+  function vocabDemo() {
+    const words = PK.words || [];
+    const w = words.find((x) => x.lvl === "B1" && x.syn && x.syn.length >= 3 && x.ant && x.ant.length && x.def && x.ex)
+      || words.find((x) => x.syn && x.syn.length >= 2 && x.def && x.ex) || words[0];
+    if (!w) return "";
+    const marked = String(w.ex).replace(new RegExp("\\b(" + w.en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")\\b", "i"), "\u0001$1\u0002");
+    const example = esc(marked).replace("\u0001", '<b>').replace("\u0002", "</b>");
+    return `
+    <section id="vocabulary">
+      <div class="lp-wrap lp-two">
+        ${head("book-a", "land.voc.eyebrow", "land.voc.h", "land.voc.p")}
+        <div class="card pad-lg lp-word" data-reveal>
+          <div class="row between">
+            <div>
+              <div class="word-en" style="font-size:26px">${esc(w.en)}</div>
+              <div class="ipa">${esc(w.ipa)} · ${esc(w.pr)} · ${esc(t("pos." + w.pos) || w.pos)}</div>
+            </div>
+            <span class="lvl">${esc(w.lvl)}</span>
+          </div>
+          <div class="lp-word-tr">
+            <div><span class="tiny muted">RU</span><b>${esc(w.ru)}</b></div>
+            <div><span class="tiny muted">KZ</span><b>${esc(w.kk)}</b></div>
+          </div>
+          <div><span class="tiny muted">${esc(t("land.voc.def"))}</span><p style="margin:4px 0 0">${esc(w.def)}</p></div>
+          <blockquote class="lp-word-ex">${example}</blockquote>
+          ${w.syn.length ? `<div><span class="tiny muted">${esc(t("land.voc.syn"))}</span><div class="chips mt8">${w.syn.slice(0, 4).map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</div></div>` : ""}
+          <div class="row" style="gap:8px"><span class="btn btn-soft btn-sm">${PK.icon("bookmark")}${esc(t("land.voc.save"))}</span><span class="say">${PK.icon("volume-2")}</span></div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  /* ---------- три разбора ---------- */
+  function labs() {
+    const g = (PK.grammar || [])[0];
+    const l = (PK.listening || []).find((x) => x.level === "B1") || (PK.listening || [])[0];
+    const pr = PK.pron && PK.pron.sounds && PK.pron.sounds[0];
+    const cards = [];
+    if (g) cards.push(["book-open-check", t("land.labs.grammar"), t("land.labs.gsub").replace("{n}", (PK.grammar || []).length + (PK.tenses || []).length), PK.L(g.title), PK.T(g.simple)]);
+    if (l) cards.push(["headphones", t("land.labs.listening"), t("land.labs.lsub").replace("{n}", (PK.listening || []).length), PK.L(l.title), (l.lines || []).slice(0, 3).map((x) => x.en).join(" · ")]);
+    if (pr) cards.push(["mic", t("land.labs.pron"), t("land.labs.psub").replace("{n}", PK.pron.sounds.length), "/" + pr.ipa + "/ · " + PK.T(pr.name), PK.T(pr.tip)]);
+    if (!cards.length) return "";
+    return `
+    <section id="labs">
+      <div class="lp-wrap">
+        ${head("flask-conical", "land.labs.eyebrow", "land.labs.h", "land.labs.p")}
+        <div class="lp-labs">${cards.map(([ic, kind, sub, title, body], i) => `
+          <article class="card lp-lab fx-spot" data-reveal style="--d:${i * 70}ms">
+            <div class="lp-lab-top">${PK.icon(ic)}<div><b>${esc(kind)}</b><span class="tiny muted">${esc(sub)}</span></div></div>
+            <h3>${esc(title)}</h3>
+            <p>${esc(body)}</p>
+          </article>`).join("")}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  /* ---------- демонстрационные отзывы ---------- */
+  function reviews() {
+    const list = [["land.rev.n1", "land.rev.l1", "land.rev.q1"], ["land.rev.n2", "land.rev.l2", "land.rev.q2"], ["land.rev.n3", "land.rev.l3", "land.rev.q3"]];
+    return `
+    <section id="reviews">
+      <div class="lp-wrap">
+        ${head("message-square-quote", "land.rev.eyebrow", "land.rev.h", "land.rev.p")}
+        <div class="lp-reviews">${list.map(([n, lv, q], i) => `
+          <figure class="card lp-review fx-spot" data-reveal style="--d:${i * 70}ms">
+            <span class="badge lp-demo-badge">${PK.icon("flask-conical")}${esc(t("land.rev.demo"))}</span>
+            <blockquote>${esc(t(q))}</blockquote>
+            <figcaption><b>${esc(t(n))}</b><span class="tiny muted">${esc(t(lv))}</span></figcaption>
+          </figure>`).join("")}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  /* ---------- вопросы ---------- */
+  function faq() {
+    const items = [1, 2, 3, 4, 5, 6, 7, 8];
+    return `
+    <section id="faq">
+      <div class="lp-wrap lp-faq-wrap">
+        ${head("circle-question-mark", "land.faq.eyebrow", "land.faq.h")}
+        <div class="lp-faq">${items.map((i) => `
+          <details class="acc" data-reveal>
+            <summary>${esc(t("land.faq.q" + i))}${PK.icon("plus")}</summary>
+            <div class="acc-body">${esc(t("land.faq.a" + i))}</div>
+          </details>`).join("")}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  /* ---------- тарифы ---------- */
+  function plans() {
+    const feats = { free: "prc.f.free", plus: "prc.f.plus", premium: "prc.f.premium" };
+    return `
+    <section id="plans">
+      <div class="lp-wrap">
+        ${head("gem", "land.plans.eyebrow", "land.plans.h", "land.plans.p")}
+        <div class="lp-plans">${(PK.PLANS || []).map((pl, i) => {
+          const list = PK.t(feats[pl.id]);
+          return `
+          <div class="card pad-lg plan ${pl.id === "plus" ? "featured" : ""} fx-spot" data-reveal style="--d:${i * 70}ms">
+            <div class="row between">
+              <h3>${esc(pl.name)}</h3>
+              ${pl.id === "plus" ? `<span class="badge pink">${esc(t("land.plans.popular"))}</span>` : ""}
+            </div>
+            <div><span class="price num">${pl.price ? PK.fmtNum(pl.price) : "0"}</span> <span class="small muted">${esc(pl.price ? t("prc.month") : t("prc.free"))}</span></div>
+            <ul>${(Array.isArray(list) ? list : []).map((f) => `<li>${PK.icon("check")}<span>${esc(f)}</span></li>`).join("")}</ul>
+            <a class="btn ${pl.id === "plus" ? "btn-primary" : ""} btn-block" href="#/login">${esc(t("land.plans.cta"))}</a>
+          </div>`;
+        }).join("")}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  PK.landingSections = [hero, sectionsMap, demoDash, counters, steps, exerciseDemo, marquee, vocabDemo, labs, reviews, faq, plans, finalCta];
 
   PK.renderLanding = () => {
     document.title = PK.t("land.title") + " · Pinklish";
