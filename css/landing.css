@@ -1,0 +1,176 @@
+/* Pinklish — публичный лендинг. */
+
+.lp { min-height: 100vh; }
+.lp-wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+
+/* ---------- навбар ---------- */
+.lp-nav {
+  position: sticky; top: 0; z-index: 40;
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--mid) var(--ease), border-color var(--mid) var(--ease);
+}
+.lp-nav.scrolled {
+  background: var(--glass);
+  backdrop-filter: saturate(1.5) blur(12px);
+  -webkit-backdrop-filter: saturate(1.5) blur(12px);
+  border-bottom-color: var(--line);
+}
+.lp-nav-in { width: min(1200px, 100% - 48px); margin-inline: auto; height: 68px; display: flex; align-items: center; gap: 24px; }
+.lp-nav .brand { padding: 0; }
+.lp-nav .spacer { flex: 1; }
+.lp-links { display: flex; gap: 24px; }
+.lp-links a { color: var(--ink-2); font-size: 14px; font-weight: 500; }
+.lp-links a:hover { color: var(--ink); text-decoration: none; }
+
+/* ---------- общая раскладка секций ---------- */
+.lp main > section { position: relative; padding: 92px 0; }
+.lp main > section + section { border-top: 1px solid var(--line); }
+.lp-head { max-width: 760px; margin-bottom: 40px; }
+.lp-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+.lp-eyebrow .ic { width: 16px; height: 16px; }
+.lp-head h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -0.025em; line-height: 1.12; }
+.lp-head p { color: var(--ink-2); font-size: 17px; margin: 16px 0 0; }
+
+/* ---------- hero ---------- */
+.lp-hero { overflow: hidden; padding: 112px 0 0 !important; }
+.lp-hero-in { position: relative; z-index: 1; max-width: 900px; }
+.lp-badge { height: 30px; padding: 0 14px; border-radius: 999px; font-size: 13px; border: 1px solid var(--line-2); }
+.lp-hero h1 { font-size: clamp(36px, 6.2vw, 66px); line-height: 1.04; letter-spacing: -0.035em; margin: 22px 0 0; }
+.lp-lead { color: var(--ink-2); font-size: clamp(16px, 1.5vw, 19px); max-width: 64ch; margin: 22px 0 0; }
+.lp-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+.lp-note { margin: 22px 0 0; }
+
+/* ---------- финальный призыв ---------- */
+.lp-final-card { display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+.lp-final-card h2 { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.02em; }
+
+/* ---------- подвал ---------- */
+.lp-foot { border-top: 1px solid var(--line); background: var(--surface); }
+.lp-foot-top { width: min(1200px, 100% - 48px); margin-inline: auto; padding: 32px 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.lp-foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.lp-foot-links a { color: var(--ink-2); font-size: 14px; }
+.lp-foot .footer { border-top: 0; }
+
+@media (max-width: 900px) {
+  .lp-wrap, .lp-nav-in, .lp-foot-top { width: min(1200px, 100% - 32px); }
+  .lp main > section { padding: 64px 0; }
+  .lp-hero { padding: 72px 0 0 !important; }
+  .lp-hero-preview { margin-top: 40px; padding-bottom: 64px; }
+  .lp-links { display: none; }
+}
+@media (max-width: 640px) {
+  .lp-nav-in { gap: 10px; height: 60px; }
+  .lp-nav .brand small { display: none; }
+  .lp-cta .btn { width: 100%; }
+}
+
+/* ---------- карта платформы ---------- */
+.lp-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.lp-group h3 { font-size: 14px; color: var(--ink-3); font-weight: 600; margin-bottom: 16px; }
+.lp-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lp-group li { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 15px; }
+.lp-group li .ic { width: 16px; height: 16px; color: var(--accent); }
+
+/* ---------- демо кабинета ---------- */
+.lp-dash { display: grid; gap: 24px; }
+.lp-dash-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.lp-dash-hello { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+.lp-dash-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.lp-stat { background: var(--surface-2); border-radius: var(--r-md); padding: 16px; }
+.lp-stat .label { color: var(--ink-2); font-size: 13px; }
+.lp-stat .value { display: block; font-family: var(--font-display); font-size: 30px; font-weight: 600; letter-spacing: -0.02em; margin-top: 4px; }
+.lp-dash-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.lp-dash-h { font-size: 13px; color: var(--ink-3); margin-bottom: 12px; }
+.lp-plan, .lp-weak { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.lp-plan li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.lp-weak li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.lp-plan li:last-child, .lp-weak li:last-child { border-bottom: 0; }
+.lp-weak b { font-family: var(--font-display); font-size: 17px; color: var(--accent); }
+
+/* ---------- счётчики ---------- */
+.lp-counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.lp-count { border-left: 1px solid var(--line); padding-left: 20px; }
+.lp-count b { display: block; font-family: var(--font-display); font-size: clamp(30px, 3.6vw, 44px); font-weight: 600; letter-spacing: -0.03em; }
+.lp-count span { display: block; color: var(--ink-2); font-size: 14px; margin-top: 8px; max-width: 22ch; }
+
+/* ---------- пять шагов ---------- */
+.lp-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; counter-reset: step; }
+.lp-step { position: relative; display: grid; gap: 10px; align-content: start; }
+.lp-step-n { position: absolute; top: 16px; right: 18px; color: var(--ink-3); font-size: 13px; font-weight: 600; }
+.lp-step h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.lp-step h3 .ic { color: var(--accent); }
+.lp-step p { color: var(--ink-2); font-size: 14px; margin: 0; }
+
+@media (max-width: 1100px) {
+  .lp-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp-counts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .lp-groups, .lp-steps, .lp-dash-cols, .lp-dash-grid { grid-template-columns: 1fr; }
+  .lp-counts { grid-template-columns: 1fr 1fr; }
+  .lp-count { border-left: 0; border-top: 1px solid var(--line); padding: 16px 0 0; }
+}
+
+/* heatmap: полгода по неделям, квадратные ячейки */
+.lp-dash .heat { grid-auto-columns: 12px; grid-template-rows: repeat(7, 12px); gap: 4px; justify-content: start; overflow: visible; }
+.lp-dash .heat i { width: 12px; height: 12px; border-radius: 3px; }
+.lp-plan li.done { color: var(--ink-2); }
+.lp-plan li.done .ic { color: var(--ok); width: 17px; height: 17px; }
+
+/* ---------- секция с демо справа ---------- */
+.lp-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
+.lp-two .lp-head { margin-bottom: 0; }
+.lp-demo .opt { cursor: default; }
+.lp-demo .opt.ok .ic { margin-left: auto; }
+.lp-demo .feedback p { color: var(--ink-2); }
+
+/* ---------- бегущие строки ---------- */
+.lp-mq-sec { padding: 40px 0 !important; }
+.lp-mq-wrap { display: grid; gap: 12px; }
+.lp-mq-item { display: inline-flex; align-items: center; gap: 10px; flex: none; height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.lp-mq-item b { color: var(--accent); font-family: var(--font-display); }
+.lp-mq-item .ic { width: 16px; height: 16px; color: var(--ink-3); }
+
+/* ---------- карточка слова ---------- */
+.lp-word { display: grid; gap: 18px; }
+.lp-word-tr { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lp-word-tr div { background: var(--surface-2); border-radius: var(--r-md); padding: 12px 14px; }
+.lp-word-tr b { display: block; margin-top: 2px; font-size: 16px; font-weight: 600; }
+.lp-word-ex { margin: 0; padding: 16px; border-left: 2px solid var(--accent); background: var(--surface-2); border-radius: 0 var(--r-md) var(--r-md) 0; color: var(--ink-2); font-size: 15px; }
+.lp-word-ex b { color: var(--ink); }
+
+/* ---------- разборы ---------- */
+.lp-labs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.lp-lab { display: grid; gap: 12px; align-content: start; }
+.lp-lab-top { display: flex; align-items: center; gap: 12px; }
+.lp-lab-top .ic { width: 20px; height: 20px; color: var(--accent); }
+.lp-lab-top b { display: block; font-size: 14px; }
+.lp-lab h3 { font-size: 17px; letter-spacing: -0.01em; }
+.lp-lab p { margin: 0; color: var(--ink-2); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- отзывы ---------- */
+.lp-reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.lp-review { margin: 0; display: grid; gap: 16px; align-content: start; }
+.lp-demo-badge { align-self: start; gap: 6px; color: var(--ink-3); height: auto; min-height: 22px; padding: 3px 8px; white-space: normal; text-align: left; }
+.lp-demo-badge .ic { width: 12px; height: 12px; }
+.lp-review blockquote { margin: 0; font-size: 15px; color: var(--ink); line-height: 1.6; }
+.lp-review figcaption { display: flex; align-items: baseline; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+/* ---------- вопросы ---------- */
+.lp-faq-wrap { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 56px; align-items: start; }
+.lp-faq-wrap .lp-head { margin-bottom: 0; }
+.lp-faq .acc:first-child { border-top: 1px solid var(--line); }
+
+/* ---------- тарифы ---------- */
+.lp-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+
+@media (max-width: 1100px) {
+  .lp-two, .lp-faq-wrap { grid-template-columns: 1fr; gap: 32px; }
+  .lp-labs, .lp-reviews, .lp-plans { grid-template-columns: 1fr; }
+}
+
+/* превью кабинета завершает первый экран и уходит под сгиб */
+.lp-hero-preview { position: relative; z-index: 1; margin-top: 56px; padding-bottom: 92px; }
+.lp-hero + section { border-top: 0 !important; }
+.lp-dash-badge { color: var(--ink-3); }

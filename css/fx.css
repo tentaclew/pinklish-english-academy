@@ -1,0 +1,146 @@
+/* Pinklish — эффекты интерфейса.
+   Поведение портировано с MagicUI (marquee, number ticker, border beam, dot/grid pattern,
+   magic card, blur fade, bento, animated beam) на чистый CSS без зависимостей. */
+
+/* ---------- blur fade: появление при прокрутке ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 620ms var(--ease) var(--d, 0ms), transform 620ms var(--ease) var(--d, 0ms);
+}
+[data-reveal].in { opacity: 1; transform: none; }
+
+/* ---------- marquee ---------- */
+.fx-marquee {
+  display: flex;
+  gap: var(--gap, 28px);
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.fx-marquee .fx-track {
+  display: flex;
+  flex: none;
+  min-width: 100%;
+  align-items: center;
+  gap: var(--gap, 28px);
+  animation: fx-scroll var(--speed, 42s) linear infinite;
+}
+.fx-marquee.rev .fx-track { animation-direction: reverse; }
+.fx-marquee.pause-hover:hover .fx-track { animation-play-state: paused; }
+@keyframes fx-scroll { from { transform: translateX(0); } to { transform: translateX(calc(-100% - var(--gap, 28px))); } }
+
+/* ---------- border beam ---------- */
+@property --beam-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.fx-beam { position: relative; }
+.fx-beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: conic-gradient(from var(--beam-a, 0deg), transparent 0 70%, rgba(249, 168, 212, 0.35) 80%, #F9A8D4 88%, #FFFFFF 92%, transparent 96%);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  animation: fx-beam-spin 11s linear infinite;
+}
+@keyframes fx-beam-spin { to { --beam-a: 360deg; } }
+
+/* ---------- фоновые сетки ---------- */
+.fx-grid, .fx-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.fx-grid {
+  background-image:
+    linear-gradient(to right, rgba(249, 168, 212, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(249, 168, 212, 0.07) 1px, transparent 1px);
+  background-size: 68px 68px;
+  mask-image: radial-gradient(ellipse 72% 62% at 50% 0%, #000 28%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 0%, #000 28%, transparent 76%);
+}
+.fx-dots {
+  background-image: radial-gradient(rgba(249, 168, 212, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000 10%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000 10%, transparent 72%);
+}
+
+/* ---------- magic card: подсветка за курсором ---------- */
+.fx-spot { position: relative; isolation: isolate; }
+.fx-spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--mx, -300px) var(--my, -300px), rgba(249, 168, 212, 0.10), transparent 68%);
+  opacity: 0;
+  transition: opacity var(--mid) var(--ease);
+  pointer-events: none;
+  z-index: 0;
+}
+.fx-spot:hover::before { opacity: 1; }
+.fx-spot > * { position: relative; z-index: 1; }
+
+/* ---------- bento ---------- */
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.bento > .t3 { grid-column: span 3; }
+.bento > .t4 { grid-column: span 4; }
+.bento > .t5 { grid-column: span 5; }
+.bento > .t6 { grid-column: span 6; }
+.bento > .t7 { grid-column: span 7; }
+.bento > .t8 { grid-column: span 8; }
+.bento > .t12 { grid-column: span 12; }
+.bento > .r2 { grid-row: span 2; }
+
+/* ---------- аккордеон ---------- */
+.acc { border-bottom: 1px solid var(--line); }
+.acc summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+}
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary:hover { color: var(--accent); }
+.acc summary .ic { color: var(--ink-3); transition: transform var(--mid) var(--ease), color var(--fast) var(--ease); }
+.acc[open] summary .ic { transform: rotate(45deg); color: var(--accent); }
+.acc .acc-body { padding: 0 0 20px; color: var(--ink-2); max-width: 74ch; animation: fx-acc var(--mid) var(--ease); }
+@keyframes fx-acc { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* ---------- animated beam: линия между шагами ---------- */
+.fx-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.fx-line path.base { stroke: var(--line-2); stroke-width: 1.5; fill: none; }
+.fx-line path.run { stroke: var(--accent); stroke-width: 1.5; fill: none; stroke-dasharray: 5 9; animation: fx-dash 1.6s linear infinite; }
+@keyframes fx-dash { to { stroke-dashoffset: -28; } }
+
+/* ---------- уважение к настройке «меньше движения» ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .fx-marquee .fx-track, .fx-beam::after, .fx-line path.run { animation: none !important; }
+  .fx-beam::after { background: linear-gradient(120deg, rgba(249, 168, 212, 0.45), rgba(249, 168, 212, 0.12)); }
+}
+@media print {
+  .fx-grid, .fx-dots, .fx-beam::after, .fx-line { display: none !important; }
+}
+
+/* bento на узких экранах */
+@media (max-width: 1100px) {
+  .bento > .t3, .bento > .t4, .bento > .t5 { grid-column: span 6; }
+  .bento > .t6, .bento > .t7, .bento > .t8 { grid-column: span 12; }
+}
+@media (max-width: 680px) {
+  .bento > .t3, .bento > .t4, .bento > .t5, .bento > .t6, .bento > .t7, .bento > .t8 { grid-column: span 12; }
+  .bento > .r2 { grid-row: auto; }
+}

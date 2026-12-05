@@ -75,7 +75,7 @@
               <div class="grow"><h2>${PK.esc(me.name)}</h2>
                 <div class="row mt8" style="gap:8px"><span class="badge pink">${t(isT ? "prof.teacher" : "prof.student")}</span>${!isT ? `<span class="lvl">${PK.esc(me.level)}</span>` : ""}<span class="badge">${PK.esc(plan.name)}</span></div>
                 <div class="mt12"><div class="tiny muted mb8">${t("prof.color")}</div><div class="row" style="gap:8px" role="radiogroup" aria-label="${PK.attr(PK.t("prof.color"))}">
-                  ${SWATCHES.map((c) => `<button type="button" class="swatch" data-color="${c}" role="radio" aria-checked="${me.color === c}" aria-label="${c}" style="width:28px;height:28px;border-radius:50%;cursor:pointer;background:${c};border:3px solid ${me.color === c ? "var(--ink)" : "#fff"};box-shadow:0 0 0 1px var(--line-2)"></button>`).join("")}
+                  ${SWATCHES.map((c) => `<button type="button" class="swatch" data-color="${c}" role="radio" aria-checked="${me.color === c}" aria-label="${c}" style="width:28px;height:28px;border-radius:50%;cursor:pointer;background:${c};border:3px solid ${me.color === c ? "var(--ink)" : "var(--surface-2)"};box-shadow:0 0 0 1px var(--line-2)"></button>`).join("")}
                 </div></div>
               </div>
             </div>

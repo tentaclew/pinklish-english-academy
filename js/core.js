@@ -402,7 +402,7 @@
       const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
       if (si === 0 && !opts.noArea) g += `<path d="${d} L${x(n - 1)} ${y(0)} L${x(0)} ${y(0)} Z" fill="${s.color || "var(--pink-500)"}" opacity="0.1"/>`;
       g += `<path d="${d}" fill="none" stroke="${s.color || "var(--pink-700)"}" stroke-width="${si === 0 ? 2.25 : 1.5}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="4 4"' : ""}/>`;
-      if (si === 0) pts.forEach((p, i) => { if (i === n - 1) g += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${s.color || "var(--pink-700)"}" stroke="#fff" stroke-width="2"/>`; });
+      if (si === 0) pts.forEach((p, i) => { if (i === n - 1) g += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${s.color || "var(--pink-700)"}" stroke="var(--surface)" stroke-width="2"/>`; });
     });
     return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
   };
@@ -417,7 +417,7 @@
     const star = (x, y, r) => { ctx.beginPath(); for (let i = 0; i < 10; i++) { const rr = i % 2 ? r * 0.45 : r; const ang = (Math.PI / 5) * i - Math.PI / 2; ctx.lineTo(x + rr * Math.cos(ang), y + rr * Math.sin(ang)); } ctx.closePath(); ctx.fill(); };
     let t = 0; (function frame() { t++; ctx.clearRect(0, 0, innerWidth, innerHeight); parts.forEach((p) => { p.vy += 0.32; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.a += p.va; ctx.save(); ctx.globalAlpha = Math.max(0, 1 - t / 150); ctx.fillStyle = p.c; ctx.translate(p.x, p.y); ctx.rotate(p.a); if (p.s === "heart") heart(0, 0, p.r); else if (p.s === "star") star(0, 0, p.r); else { ctx.beginPath(); ctx.arc(0, 0, p.r / 2, 0, 7); ctx.fill(); } ctx.restore(); }); if (t < 150) requestAnimationFrame(frame); else c.remove(); })();
   };
-  PK.MOTIVATION = ["You are doing amazing!", "Small steps, big dreams.", "Practice makes progress.", "Every word counts.", "Believe in your English.", "One lesson closer to fluency."];
+  PK.MOTIVATION = ["Small steps, big dreams", "Practice makes progress", "Every word counts", "One lesson closer to fluency"];
   PK.motivation = () => PK.pick(PK.MOTIVATION);
 
   /* global click delegation: speak, save word */
@@ -640,10 +640,11 @@
       try { const r = page.render(el, params); if (typeof r === "function") cleanup = r; }
       catch (err) { console.error(err); el.innerHTML = `<div class="callout warn">${PK.icon("triangle-alert")}<div>${PK.esc(PK.t("err.page"))}<div class="tiny mono mt8">${PK.esc(err.message)}</div></div></div>`; }
       PK.icons(el);
+      if (PK.fx) PK.fx.mount(el);
       window.scrollTo(0, 0);
     },
   };
-  window.addEventListener("hashchange", () => PK.router.render());
+  window.addEventListener("hashchange", () => { if (!PK.me()) PK.renderPublic(); else PK.router.render(); });
 
   /* navigation groups (order = sidebar order) */
   PK.NAV = [
@@ -692,6 +693,7 @@
     if (!bodyClickWired) { bodyClickWired = true; document.addEventListener("click", (e) => { if (document.body.classList.contains("nav-open") && !e.target.closest(".sidebar") && !e.target.closest("[data-menu]")) document.body.classList.remove("nav-open"); }); }
     PK.refreshTopbar();
     PK.icons(root);
+    if (PK.fx) PK.fx.mount(root);
   };
   PK.refreshTopbar = () => { const p = PK.P(); const x = PK.$("[data-xp] span"); if (x) x.textContent = PK.fmtNum(p.xp); const s = PK.$("[data-streak] span"); if (s) s.textContent = p.streak || 0; };
   PK.UNI = { kk: "І. Жансүгіров атындағы Жетісу университеті", short: "Талдықорған қаласы І.Жансүгіров университеті", ru: "Жетысуский университет имени И. Жансугурова", city: "Талдықорған" };
@@ -705,11 +707,68 @@
       <div><h4>${PK.esc(PK.t("foot.teacher"))}</h4><p style="color:var(--ink);font-weight:600">${PK.esc((teacher && teacher.name) || "—")}</p><p>Pinklish · English Academy · ${new Date().getFullYear()}</p></div>
     </div></footer>`;
 
+  /* ================= публичные экраны (без сессии) ================= */
+  PK.PUBLIC_LINKS = [
+    { href: "#how", key: "land.nav.how" },
+    { href: "#sections", key: "land.nav.sections" },
+    { href: "#plans", key: "land.nav.plans" },
+    { href: "#faq", key: "land.nav.faq" },
+  ];
+
+  PK.langSwitchHTML = () => `<div class="lang-switch" role="group" aria-label="language">${["ru", "kk", "en"]
+    .map((l) => `<button type="button" data-lang-set="${l}" class="${PK.lang === l ? "on" : ""}">${l === "ru" ? "RU" : l === "kk" ? "KZ" : "EN"}</button>`)
+    .join("")}</div>`;
+
+  PK.publicNavHTML = (links) => `
+    <header class="lp-nav" data-lp-nav>
+      <div class="lp-nav-in">
+        <a class="brand" href="#/"><img src="assets/logo-mark.svg" alt=""/><div><b>Pinklish</b><small>English Academy</small></div></a>
+        <nav class="lp-links" aria-label="menu">${(links === false ? [] : PK.PUBLIC_LINKS).map((l) => `<a href="${l.href}">${PK.esc(PK.t(l.key))}</a>`).join("")}</nav>
+        <span class="spacer"></span>
+        ${PK.langSwitchHTML()}
+        <a class="btn btn-primary btn-sm" href="#/login">${PK.esc(PK.t("auth.signin"))}</a>
+      </div>
+    </header>`;
+
+  PK.publicFootHTML = () => `
+    <div class="lp-foot">
+      <div class="lp-foot-top">
+        <a class="brand" href="#/"><img src="assets/logo-mark.svg" alt=""/><div><b>Pinklish</b><small>English Academy</small></div></a>
+        <nav class="lp-foot-links" aria-label="menu">${PK.PUBLIC_LINKS.map((l) => `<a href="${l.href}">${PK.esc(PK.t(l.key))}</a>`).join("")}<a href="#/login">${PK.esc(PK.t("auth.signin"))}</a></nav>
+      </div>
+      ${PK.footerHTML(PK.teacher())}
+    </div>`;
+
+  /* Переключатель языка и подсветка навбара — общие для лендинга и входа. */
+  PK.wirePublic = (root, rerender) => {
+    PK.$$("[data-lang-set]", root).forEach((b) => (b.onclick = () => {
+      PK.lang = b.dataset.langSet;
+      PK.store.set("lang", PK.lang);
+      document.documentElement.lang = PK.lang;
+      rerender();
+    }));
+    const nav = PK.$("[data-lp-nav]", root);
+    if (nav) {
+      const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
+      onScroll();
+      window.removeEventListener("scroll", PK._lpScroll);
+      PK._lpScroll = onScroll;
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+  };
+
+  PK.renderPublic = () => {
+    const hash = location.hash.replace(/^#\/?/, "");
+    if (hash === "login") { if (PK.renderAuth) PK.renderAuth(); return; }
+    if (PK.renderLanding) PK.renderLanding();
+    else if (PK.renderAuth) PK.renderAuth();
+  };
+
   /* ================= boot ================= */
   PK.boot = () => {
     PK.users(); PK.resetCache();
     document.documentElement.lang = PK.lang;
-    if (!PK.me()) { if (PK.renderAuth) PK.renderAuth(); return; }
+    if (!PK.me()) { PK.renderPublic(); return; }
     PK.renderShell(); PK.router.render();
   };
 })();
