@@ -3,7 +3,7 @@
   "use strict";
   PK.addStrings({
     ru: {
-      "dash.hello": "Hello, beautiful! Let's learn English together!", "dash.continue": "Продолжить обучение", "dash.nextUp": "Следующий урок", "dash.overall": "весь курс",
+      "dash.lastDay": "Последняя активность", "dash.continue": "Продолжить обучение", "dash.nextUp": "Следующий урок", "dash.overall": "весь курс",
       "dash.words": "Изучено слов", "dash.lessons": "Пройдено уроков", "dash.tasks": "Выполнено заданий", "dash.streak": "Дней подряд", "dash.vsWeek": "{n} за 7 дней",
       "dash.goal": "Цель на сегодня", "dash.goalOf": "из {b} мин", "dash.goalDone": "Цель выполнена", "dash.activity": "Активность за 14 дней",
       "dash.wod": "Слова дня", "dash.review": "Слова для повторения", "dash.reviewEmpty": "Пока нечего повторять. Сохраняйте слова из словаря — они появятся здесь по графику 1 · 3 · 7 · 14 · 30 дней.",
@@ -14,7 +14,7 @@
       "dash.t.open": "Открыть кабинет учителя", "dash.t.list": "Студенты группы", "dash.t.lastActive": "Последняя активность", "dash.t.never": "нет данных",
     },
     kk: {
-      "dash.hello": "Hello, beautiful! Let's learn English together!", "dash.continue": "Оқуды жалғастыру", "dash.nextUp": "Келесі сабақ", "dash.overall": "бүкіл курс",
+      "dash.lastDay": "Соңғы белсенділік", "dash.continue": "Оқуды жалғастыру", "dash.nextUp": "Келесі сабақ", "dash.overall": "бүкіл курс",
       "dash.words": "Үйренілген сөздер", "dash.lessons": "Өтілген сабақтар", "dash.tasks": "Орындалған тапсырмалар", "dash.streak": "Қатарынан күн", "dash.vsWeek": "7 күнде {n}",
       "dash.goal": "Бүгінгі мақсат", "dash.goalOf": "{b} минуттан", "dash.goalDone": "Мақсат орындалды", "dash.activity": "14 күндік белсенділік",
       "dash.wod": "Күн сөздері", "dash.review": "Қайталауға арналған сөздер", "dash.reviewEmpty": "Әзірге қайталайтын сөз жоқ. Сөздіктен сөздерді сақтаңыз — олар 1 · 3 · 7 · 14 · 30 күн кестесімен осында шығады.",
@@ -25,7 +25,7 @@
       "dash.t.open": "Мұғалім кабинетін ашу", "dash.t.list": "Топ студенттері", "dash.t.lastActive": "Соңғы белсенділік", "dash.t.never": "дерек жоқ",
     },
     en: {
-      "dash.hello": "Hello, beautiful! Let's learn English together!", "dash.continue": "Continue learning", "dash.nextUp": "Next lesson", "dash.overall": "whole course",
+      "dash.lastDay": "Last active", "dash.continue": "Continue learning", "dash.nextUp": "Next lesson", "dash.overall": "whole course",
       "dash.words": "Words learned", "dash.lessons": "Lessons done", "dash.tasks": "Tasks done", "dash.streak": "Day streak", "dash.vsWeek": "{n} in 7 days",
       "dash.goal": "Today's goal", "dash.goalOf": "of {b} min", "dash.goalDone": "Goal reached", "dash.activity": "Activity, last 14 days",
       "dash.wod": "Words of the day", "dash.review": "Words to review", "dash.reviewEmpty": "Nothing to review yet. Save words from the dictionary — they come back on a 1 · 3 · 7 · 14 · 30 day schedule.",
@@ -116,7 +116,7 @@
       el.innerHTML = `
       <div class="bento dash-bento">
         <div class="card pad-lg t8" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px">
-          <div class="row nowrap">${PK.avatar(me, "lg")}<div class="grow"><div class="small soft-text">${PK.esc(PK.t("dash.hello"))}</div><h1 style="margin-top:2px">${PK.esc(me.name.split(" ")[0])} · <span class="hl">${PK.esc(me.level)}</span> ${PK.esc(lvl.name)}</h1></div></div>
+          <div class="row nowrap">${PK.avatar(me, "lg")}<div class="grow"><div class="small soft-text">${PK.esc(PK.fmtDate(new Date().toISOString()))}</div><h1 style="margin-top:2px">${PK.esc(me.name.split(" ")[0])} · <span class="hl">${PK.esc(me.level)}</span> ${PK.esc(lvl.name)}</h1></div></div>
           <div class="row nowrap" style="gap:20px">
             ${PK.ring(overall, 112, overall + "%", PK.t("dash.overall"))}
             <div class="grow stack" style="gap:8px">
@@ -138,7 +138,7 @@
         <div class="card stat t3"><div class="label">${PK.esc(PK.t("dash.words"))}</div><div class="value">${PK.fmtNum(learned)}</div><div class="delta">${PK.esc(PK.t("dict.saved"))}: ${p.myWords.length}</div></div>
         <div class="card stat t3"><div class="label">${PK.esc(PK.t("dash.lessons"))}</div><div class="value">${lessonsDone}</div><div class="delta">${PK.esc(PK.t("ui.of"))} ${all.length || "—"}</div></div>
         <div class="card stat t3"><div class="label">${PK.esc(PK.t("dash.tasks"))}</div><div class="value">${PK.fmtNum(p.tasks)}</div><div class="delta">${PK.esc(PK.t("dash.vsWeek", { n: tasks7 }))}</div></div>
-        <div class="card stat t3"><div class="label">${PK.esc(PK.t("dash.streak"))}</div><div class="value">${p.streak || 0}</div><div class="delta">${PK.esc(PK.motivation())}</div></div>
+        <div class="card stat t3"><div class="label">${PK.esc(PK.t("dash.streak"))}</div><div class="value">${p.streak || 0}</div><div class="delta">${PK.esc(PK.t("dash.lastDay"))}: ${p.lastDay ? PK.esc(PK.fmtDate(p.lastDay)) : "—"}</div></div>
 
         <div class="card t8"><div class="card-head"><h2>${PK.esc(PK.t("dash.activity"))}</h2><span class="small muted num">${PK.fmtNum(xpSeries.reduce((a, b) => a + b, 0))} XP</span></div>${PK.lineChart(labels, [{ values: xpSeries, color: "var(--pink-700)" }], { h: 190 })}</div>
         <div class="card t4 dash-goal">

@@ -12,12 +12,10 @@
       "land.sections.eyebrow": "Разделы платформы", "land.sections.h": "Всё обучение в одном кабинете",
       "land.sections.p": "Двадцать пять разделов: от первого слова и произношения до экзаменов CEFR, Школы переводчиков и работы над ошибками.",
       "land.sections.locked": "Доступно после входа",
-      "land.dash.eyebrow": "Личный кабинет", "land.dash.h": "Платформа сама ведёт вас по плану",
-      "land.dash.p": "Кабинет помнит ваш уровень, слова на повторении и слабые темы и каждый день предлагает короткий план вместо расплывчатого «позанимайся английским».",
-      "land.dash.demo": "Так выглядит кабинет студента — демонстрация интерфейса",
+      "land.dash.demo": "Демонстрация интерфейса",
       "land.dash.hello": "Добрый день, Аружан", "land.dash.level": "Уровень", "land.dash.learned": "Выучено слов",
       "land.dash.streak": "Дней подряд", "land.dash.accuracy": "Точность ответов", "land.dash.plan": "План на сегодня",
-      "land.dash.weak": "Над чем поработать", "land.dash.activity": "Активность за 13 недель", "land.dash.tasks": "{a} из {b} задач",
+      "land.dash.weak": "Над чем поработать", "land.dash.activity": "Активность за полгода", "land.dash.tasks": "{a} из {b} задач",
       "land.dash.p1": "Слова уровня B1", "land.dash.p2": "Грамматика: Present Perfect", "land.dash.p3": "Аудирование: интервью", "land.dash.p4": "Чтение: короткий рассказ",
       "land.dash.w1": "Present Perfect", "land.dash.w2": "Предлоги места", "land.dash.w3": "Фразовые глаголы",
       "land.count.eyebrow": "Содержание", "land.count.h": "Материал, который уже внутри",
@@ -84,12 +82,10 @@
       "land.sections.eyebrow": "Платформа бөлімдері", "land.sections.h": "Барлық оқу бір кабинетте",
       "land.sections.p": "Жиырма бес бөлім: алғашқы сөз бен айтылымнан бастап CEFR емтихандарына, Аудармашылар мектебіне және қателермен жұмысқа дейін.",
       "land.sections.locked": "Кіргеннен кейін қолжетімді",
-      "land.dash.eyebrow": "Жеке кабинет", "land.dash.h": "Платформа сізді жоспар бойынша жетелейді",
-      "land.dash.p": "Кабинет деңгейіңізді, қайталауға тұрған сөздерді және әлсіз тақырыптарды есте сақтайды да, күн сайын нақты қысқа жоспар ұсынады.",
-      "land.dash.demo": "Студент кабинеті осылай көрінеді — интерфейс демонстрациясы",
+      "land.dash.demo": "Интерфейс демонстрациясы",
       "land.dash.hello": "Қайырлы күн, Аружан", "land.dash.level": "Деңгей", "land.dash.learned": "Үйренілген сөз",
       "land.dash.streak": "Қатарынан күн", "land.dash.accuracy": "Жауап дәлдігі", "land.dash.plan": "Бүгінгі жоспар",
-      "land.dash.weak": "Нені пысықтау керек", "land.dash.activity": "13 апталық белсенділік", "land.dash.tasks": "{b} тапсырманың {a}-і",
+      "land.dash.weak": "Нені пысықтау керек", "land.dash.activity": "Жарты жылдық белсенділік", "land.dash.tasks": "{b} тапсырманың {a}-і",
       "land.dash.p1": "B1 деңгейінің сөздері", "land.dash.p2": "Грамматика: Present Perfect", "land.dash.p3": "Тыңдалым: сұхбат", "land.dash.p4": "Оқылым: қысқа әңгіме",
       "land.dash.w1": "Present Perfect", "land.dash.w2": "Орын предлогтары", "land.dash.w3": "Фразалық етістіктер",
       "land.count.eyebrow": "Мазмұны", "land.count.h": "Платформада дайын тұрған материал",
@@ -156,12 +152,10 @@
       "land.sections.eyebrow": "Platform sections", "land.sections.h": "The whole course in one place",
       "land.sections.p": "Twenty-five sections: from your first word and your pronunciation to CEFR exams, the translators' school and your own mistake log.",
       "land.sections.locked": "Available after you sign in",
-      "land.dash.eyebrow": "Your account", "land.dash.h": "The platform walks you through the plan",
-      "land.dash.p": "Your account remembers your level, the words due for review and your weakest topics, and offers a short plan every day instead of a vague \u00abstudy some English\u00bb.",
-      "land.dash.demo": "This is the student account — an interface demonstration",
+      "land.dash.demo": "Interface demonstration",
       "land.dash.hello": "Good afternoon, Aruzhan", "land.dash.level": "Level", "land.dash.learned": "Words learned",
       "land.dash.streak": "Day streak", "land.dash.accuracy": "Answer accuracy", "land.dash.plan": "Today's plan",
-      "land.dash.weak": "Work on this", "land.dash.activity": "Activity over 13 weeks", "land.dash.tasks": "{a} of {b} tasks",
+      "land.dash.weak": "Work on this", "land.dash.activity": "Activity over six months", "land.dash.tasks": "{a} of {b} tasks",
       "land.dash.p1": "B1 vocabulary", "land.dash.p2": "Grammar: Present Perfect", "land.dash.p3": "Listening: an interview", "land.dash.p4": "Reading: a short story",
       "land.dash.w1": "Present Perfect", "land.dash.w2": "Prepositions of place", "land.dash.w3": "Phrasal verbs",
       "land.count.eyebrow": "Content", "land.count.h": "What is already inside",
@@ -241,6 +235,7 @@
         </div>
         <p class="lp-note tiny muted" data-reveal style="--d:240ms">${esc(t("land.heroNote"))}</p>
       </div>
+      <div class="lp-wrap lp-hero-preview">${dashCard()}</div>
     </section>`;
   }
 
@@ -311,19 +306,16 @@
   }
 
   /* ---------- демо кабинета ---------- */
-  function demoDash() {
+  function dashCard() {
     const plan = [["land.dash.p1", 20, 20], ["land.dash.p2", 6, 10], ["land.dash.p3", 0, 1], ["land.dash.p4", 0, 1]];
     const weak = [["land.dash.w1", 54, 38], ["land.dash.w2", 61, 24], ["land.dash.w3", 67, 51]];
-    const heat = series(7, 91, 4).map((v, i) => `<i class="l${i > 86 ? 0 : v}"></i>`).join("");
+    const heat = series(7, 182, 4).map((v, i) => `<i class="l${i > 176 ? 0 : v}"></i>`).join("");
     const done = plan.filter((p) => p[1] >= p[2]).length;
     return `
-    <section id="dash">
-      <div class="lp-wrap">
-        ${head("gauge", "land.dash.eyebrow", "land.dash.h", "land.dash.p")}
-        <div class="card pad-lg lp-dash fx-beam" data-reveal>
+        <div class="card pad-lg lp-dash fx-beam" data-reveal style="--d:300ms">
           <div class="lp-dash-top">
             <div><div class="lp-dash-hello">${esc(t("land.dash.hello"))}</div><div class="tiny muted">${esc(t("land.dash.tasks")).replace("{a}", done).replace("{b}", plan.length)}</div></div>
-            <span class="lvl">B1</span>
+            <div class="row nowrap" style="gap:8px"><span class="badge lp-demo-badge">${PK.icon("flask-conical")}${esc(t("land.dash.demo"))}</span><span class="lvl">B1</span></div>
           </div>
           <div class="lp-dash-grid">
             <div class="lp-stat"><span class="label">${esc(t("land.dash.learned"))}</span><b class="value num" data-ticker="1240">1 240</b></div>
@@ -342,16 +334,11 @@
               <ul class="lp-weak">${weak.map(([k, pct, n]) => `
                 <li><div class="grow"><div>${esc(t(k))}</div><div class="tiny muted">${esc(attempted(n))}</div></div><b class="num">${pct}%</b></li>`).join("")}
               </ul>
+              <h4 class="lp-dash-h" style="margin-top:24px">${esc(t("land.dash.activity"))}</h4>
+              <div class="heat" aria-hidden="true">${heat}</div>
             </div>
           </div>
-          <div>
-            <h4 class="lp-dash-h">${esc(t("land.dash.activity"))}</h4>
-            <div class="heat" aria-hidden="true">${heat}</div>
-          </div>
-        </div>
-        <p class="tiny muted center mt12" data-reveal>${esc(t("land.dash.demo"))}</p>
-      </div>
-    </section>`;
+        </div>`;
   }
 
   /* ---------- счётчики по реальному содержанию ---------- */
@@ -555,7 +542,7 @@
     </section>`;
   }
 
-  PK.landingSections = [hero, sectionsMap, demoDash, counters, steps, exerciseDemo, marquee, vocabDemo, labs, reviews, faq, plans, finalCta];
+  PK.landingSections = [hero, sectionsMap, counters, steps, exerciseDemo, marquee, vocabDemo, labs, reviews, faq, plans, finalCta];
 
   PK.renderLanding = () => {
     document.title = PK.t("land.title") + " · Pinklish";

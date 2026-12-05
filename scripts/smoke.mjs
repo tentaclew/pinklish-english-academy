@@ -9,6 +9,7 @@ import { extname, join, normalize } from "node:path";
 const ROOT = process.cwd();
 const args = process.argv.slice(2);
 const SHOTS = args.includes("--shots");
+const REDUCED = args.includes("--reduced");
 const WIDTH = Number((args.find((a) => a.startsWith("--width=")) || "--width=1440").split("=")[1]);
 const HEIGHT = WIDTH < 700 ? 900 : 1000;
 const OUT = process.env.SHOT_DIR || "/private/tmp/claude-501/-Users-ultra-Projects-pinklish-academy/af7ea223-5183-4299-b8b3-0c2726ba0115/scratchpad/shots";
@@ -74,6 +75,7 @@ const evaluate = async (expr) => {
 let current = "boot";
 await send("Runtime.enable");
 await send("Page.enable");
+if (REDUCED) await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
 await send("Emulation.setDeviceMetricsOverride", { width: WIDTH, height: HEIGHT, deviceScaleFactor: 1, mobile: WIDTH < 700 });
 await send("Page.navigate", { url: base });
 await until(() => evaluate("!!(window.PK && PK.PAGES && PK.boot && document.querySelector('#root').children.length)"));
@@ -100,7 +102,19 @@ const step = async (label, expr, { shotName } = {}) => {
   await evaluate(expr);
   await new Promise((r) => setTimeout(r, 220));
   const overflow = await evaluate("document.documentElement.scrollWidth - window.innerWidth");
-  if (overflow > 1) problems.push({ where: label, kind: "overflow", text: `горизонтальный скролл +${overflow}px` });
+  if (overflow > 1) {
+    const who = await evaluate(`(function(){var w=window.innerWidth,out=[];document.querySelectorAll('*').forEach(function(el){var r=el.getBoundingClientRect();if(r.right>w+1&&r.width>0&&!el.closest('.fx-marquee'))out.push(el.tagName+'.'+String(el.className||'').slice(0,40)+' w='+Math.round(r.width)+' right='+Math.round(r.right)+' «'+(el.textContent||'').trim().slice(0,30)+'»')});return out.slice(0,4).join(' | ')})()`);
+    problems.push({ where: label, kind: "overflow", text: `горизонтальный скролл +${overflow}px → ${who}` });
+  }
+  /* контент, вылезающий за пределы своей карточки (overflow:hidden прячет это от проверки выше) */
+  const spill = await evaluate(`(function(){var out=[];document.querySelectorAll('.card,.idcard,.lp-dash,.plan,.lp-group,.lp-review,.lp-lab').forEach(function(el){if(el.scrollWidth>el.clientWidth+1)out.push(String(el.className||'').slice(0,40)+' scroll='+el.scrollWidth+' client='+el.clientWidth)});return out.slice(0,3).join(' | ')})()`);
+  if (spill) problems.push({ where: label, kind: "spill", text: spill });
+  if (REDUCED && label === "public:landing") {
+    const zeros = await evaluate("Array.from(document.querySelectorAll('[data-ticker]')).filter(function(e){return e.getAttribute('data-ticker') !== '0' && /^0$/.test(e.textContent.replace(/\\s/g,''))}).length");
+    if (zeros) problems.push({ where: label, kind: "reduced-motion", text: `счётчиков осталось на нуле: ${zeros}` });
+    const anim = await evaluate("document.getAnimations().filter(function(a){return a.playState==='running'}).length");
+    if (anim) problems.push({ where: label, kind: "reduced-motion", text: `работающих анимаций: ${anim}` });
+  }
   if (shotName) await shot(shotName);
   log.push(label);
 };
@@ -108,6 +122,10 @@ const step = async (label, expr, { shotName } = {}) => {
 /* публичные экраны */
 await step("public:landing", "PK.logout && PK.logout(); location.hash='#/'; 1", { shotName: "landing" });
 await step("public:login", "location.hash='#/login'; 1", { shotName: "login" });
+for (const lang of ["kk", "en", "ru"]) {
+  await step(`public:landing/${lang}`, `PK.lang=${JSON.stringify(lang)}; PK.store.set("lang", ${JSON.stringify(lang)}); location.hash='#/'; PK.renderLanding(); 1`,
+    { shotName: lang === "ru" ? null : "landing-" + lang });
+}
 
 for (const [who, login, pass] of [["student", "akbota", "akbota2026"], ["teacher", "teacher", "teacher123"]]) {
   await step(`login:${who}`, `PK.login(${JSON.stringify(login)}, ${JSON.stringify(pass)}); PK.resetCache(); PK.renderShell(); PK.router.render(); 1`);

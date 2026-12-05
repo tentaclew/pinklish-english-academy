@@ -417,7 +417,7 @@
     const star = (x, y, r) => { ctx.beginPath(); for (let i = 0; i < 10; i++) { const rr = i % 2 ? r * 0.45 : r; const ang = (Math.PI / 5) * i - Math.PI / 2; ctx.lineTo(x + rr * Math.cos(ang), y + rr * Math.sin(ang)); } ctx.closePath(); ctx.fill(); };
     let t = 0; (function frame() { t++; ctx.clearRect(0, 0, innerWidth, innerHeight); parts.forEach((p) => { p.vy += 0.32; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.a += p.va; ctx.save(); ctx.globalAlpha = Math.max(0, 1 - t / 150); ctx.fillStyle = p.c; ctx.translate(p.x, p.y); ctx.rotate(p.a); if (p.s === "heart") heart(0, 0, p.r); else if (p.s === "star") star(0, 0, p.r); else { ctx.beginPath(); ctx.arc(0, 0, p.r / 2, 0, 7); ctx.fill(); } ctx.restore(); }); if (t < 150) requestAnimationFrame(frame); else c.remove(); })();
   };
-  PK.MOTIVATION = ["You are doing amazing!", "Small steps, big dreams.", "Practice makes progress.", "Every word counts.", "Believe in your English.", "One lesson closer to fluency."];
+  PK.MOTIVATION = ["Small steps, big dreams", "Practice makes progress", "Every word counts", "One lesson closer to fluency"];
   PK.motivation = () => PK.pick(PK.MOTIVATION);
 
   /* global click delegation: speak, save word */

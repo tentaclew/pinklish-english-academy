@@ -18,7 +18,7 @@
 .lp-nav-in { width: min(1200px, 100% - 48px); margin-inline: auto; height: 68px; display: flex; align-items: center; gap: 24px; }
 .lp-nav .brand { padding: 0; }
 .lp-nav .spacer { flex: 1; }
-.lp-links { display: flex; gap: 22px; }
+.lp-links { display: flex; gap: 24px; }
 .lp-links a { color: var(--ink-2); font-size: 14px; font-weight: 500; }
 .lp-links a:hover { color: var(--ink); text-decoration: none; }
 
@@ -26,13 +26,13 @@
 .lp main > section { position: relative; padding: 92px 0; }
 .lp main > section + section { border-top: 1px solid var(--line); }
 .lp-head { max-width: 760px; margin-bottom: 40px; }
-.lp-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: 13px; font-weight: 600; margin-bottom: 14px; }
-.lp-eyebrow .ic { width: 15px; height: 15px; }
+.lp-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+.lp-eyebrow .ic { width: 16px; height: 16px; }
 .lp-head h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -0.025em; line-height: 1.12; }
-.lp-head p { color: var(--ink-2); font-size: 17px; margin: 14px 0 0; }
+.lp-head p { color: var(--ink-2); font-size: 17px; margin: 16px 0 0; }
 
 /* ---------- hero ---------- */
-.lp-hero { overflow: hidden; padding: 112px 0 96px !important; }
+.lp-hero { overflow: hidden; padding: 112px 0 0 !important; }
 .lp-hero-in { position: relative; z-index: 1; max-width: 900px; }
 .lp-badge { height: 30px; padding: 0 14px; border-radius: 999px; font-size: 13px; border: 1px solid var(--line-2); }
 .lp-hero h1 { font-size: clamp(36px, 6.2vw, 66px); line-height: 1.04; letter-spacing: -0.035em; margin: 22px 0 0; }
@@ -54,7 +54,8 @@
 @media (max-width: 900px) {
   .lp-wrap, .lp-nav-in, .lp-foot-top { width: min(1200px, 100% - 32px); }
   .lp main > section { padding: 64px 0; }
-  .lp-hero { padding: 84px 0 68px !important; }
+  .lp-hero { padding: 72px 0 0 !important; }
+  .lp-hero-preview { margin-top: 40px; padding-bottom: 64px; }
   .lp-links { display: none; }
 }
 @media (max-width: 640px) {
@@ -65,14 +66,14 @@
 
 /* ---------- карта платформы ---------- */
 .lp-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.lp-group h3 { font-size: 14px; color: var(--ink-3); font-weight: 600; margin-bottom: 14px; }
+.lp-group h3 { font-size: 14px; color: var(--ink-3); font-weight: 600; margin-bottom: 16px; }
 .lp-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .lp-group li { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 15px; }
-.lp-group li .ic { width: 17px; height: 17px; color: var(--accent); }
+.lp-group li .ic { width: 16px; height: 16px; color: var(--accent); }
 
 /* ---------- демо кабинета ---------- */
 .lp-dash { display: grid; gap: 24px; }
-.lp-dash-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.lp-dash-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .lp-dash-hello { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
 .lp-dash-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .lp-stat { background: var(--surface-2); border-radius: var(--r-md); padding: 16px; }
@@ -111,8 +112,9 @@
   .lp-count { border-left: 0; border-top: 1px solid var(--line); padding: 16px 0 0; }
 }
 
-/* heatmap внутри демо-карточки: фиксированная сетка, а не растянутая на всю ширину */
-.lp-dash .heat { grid-auto-columns: 12px; justify-content: start; }
+/* heatmap: полгода по неделям, квадратные ячейки */
+.lp-dash .heat { grid-auto-columns: 12px; grid-template-rows: repeat(7, 12px); gap: 4px; justify-content: start; overflow: visible; }
+.lp-dash .heat i { width: 12px; height: 12px; border-radius: 3px; }
 .lp-plan li.done { color: var(--ink-2); }
 .lp-plan li.done .ic { color: var(--ok); width: 17px; height: 17px; }
 
@@ -125,8 +127,8 @@
 
 /* ---------- бегущие строки ---------- */
 .lp-mq-sec { padding: 40px 0 !important; }
-.lp-mq-wrap { display: grid; gap: 14px; }
-.lp-mq-item { display: inline-flex; align-items: center; gap: 10px; flex: none; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.lp-mq-wrap { display: grid; gap: 12px; }
+.lp-mq-item { display: inline-flex; align-items: center; gap: 10px; flex: none; height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 14px; font-weight: 500; white-space: nowrap; }
 .lp-mq-item b { color: var(--accent); font-family: var(--font-display); }
 .lp-mq-item .ic { width: 16px; height: 16px; color: var(--ink-3); }
 
@@ -135,7 +137,7 @@
 .lp-word-tr { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .lp-word-tr div { background: var(--surface-2); border-radius: var(--r-md); padding: 12px 14px; }
 .lp-word-tr b { display: block; margin-top: 2px; font-size: 16px; font-weight: 600; }
-.lp-word-ex { margin: 0; padding: 14px 16px; border-left: 2px solid var(--accent); background: var(--surface-2); border-radius: 0 var(--r-md) var(--r-md) 0; color: var(--ink-2); font-size: 15px; }
+.lp-word-ex { margin: 0; padding: 16px; border-left: 2px solid var(--accent); background: var(--surface-2); border-radius: 0 var(--r-md) var(--r-md) 0; color: var(--ink-2); font-size: 15px; }
 .lp-word-ex b { color: var(--ink); }
 
 /* ---------- разборы ---------- */
@@ -150,19 +152,25 @@
 /* ---------- отзывы ---------- */
 .lp-reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .lp-review { margin: 0; display: grid; gap: 16px; align-content: start; }
-.lp-demo-badge { align-self: start; gap: 6px; color: var(--ink-3); }
+.lp-demo-badge { align-self: start; gap: 6px; color: var(--ink-3); height: auto; min-height: 22px; padding: 3px 8px; white-space: normal; text-align: left; }
 .lp-demo-badge .ic { width: 12px; height: 12px; }
 .lp-review blockquote { margin: 0; font-size: 15px; color: var(--ink); line-height: 1.6; }
-.lp-review figcaption { display: flex; align-items: baseline; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+.lp-review figcaption { display: flex; align-items: baseline; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; }
 
 /* ---------- вопросы ---------- */
-.lp-faq-wrap { max-width: 880px; }
+.lp-faq-wrap { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 56px; align-items: start; }
+.lp-faq-wrap .lp-head { margin-bottom: 0; }
 .lp-faq .acc:first-child { border-top: 1px solid var(--line); }
 
 /* ---------- тарифы ---------- */
 .lp-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
 
 @media (max-width: 1100px) {
-  .lp-two { grid-template-columns: 1fr; gap: 32px; }
+  .lp-two, .lp-faq-wrap { grid-template-columns: 1fr; gap: 32px; }
   .lp-labs, .lp-reviews, .lp-plans { grid-template-columns: 1fr; }
 }
+
+/* превью кабинета завершает первый экран и уходит под сгиб */
+.lp-hero-preview { position: relative; z-index: 1; margin-top: 56px; padding-bottom: 92px; }
+.lp-hero + section { border-top: 0 !important; }
+.lp-dash-badge { color: var(--ink-3); }

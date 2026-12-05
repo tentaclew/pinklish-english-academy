@@ -45,7 +45,7 @@
   mask-composite: exclude;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
-  animation: fx-beam-spin 7s linear infinite;
+  animation: fx-beam-spin 11s linear infinite;
 }
 @keyframes fx-beam-spin { to { --beam-a: 360deg; } }
 
